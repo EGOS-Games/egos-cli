@@ -64,10 +64,13 @@ export function heading(column: string): string {
 
 /** Rows as an aligned text table under `columns`' headings. Every cell is `safeText`. */
 export function table(rows: unknown[], columns: string[], headings: string[] = columns.map(heading)): string {
+    // Headings can come from API keys (a command with no columns uses the row's
+    // keys): escaped before the widths are measured, like every cell.
+    const heads = headings.map(safeText);
     const cells = rows.map((row) => columns.map((column) => cell(valueAt(row, column))));
-    const widths = headings.map((h, i) => Math.max(h.length, ...cells.map((r) => r[i]!.length)));
+    const widths = heads.map((h, i) => Math.max(h.length, ...cells.map((r) => r[i]!.length)));
     const line = (values: string[]) => values.map((v, i) => (i === values.length - 1 ? v : v.padEnd(widths[i]!))).join('  ').trimEnd();
-    return [line(headings), ...cells.map(line)].join('\n') + '\n';
+    return [line(heads), ...cells.map(line)].join('\n') + '\n';
 }
 
 /**

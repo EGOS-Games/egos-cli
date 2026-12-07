@@ -39,8 +39,11 @@ export function authCommands(io: Io): Command[] {
             }
 
             const dir = configDir(io);
-            const store = await storeFor(io, dir).set(accountFor(me.org.id), token);
             const config = loadConfig(dir);
+            const previous = config.orgs[me.org.id];
+            // A login to the same org at another API replaces it: its old token goes.
+            if (previous && previous.apiUrl !== apiUrl) await storeFor(io, dir).delete(accountFor(me.org.id, previous.apiUrl));
+            const store = await storeFor(io, dir).set(accountFor(me.org.id, apiUrl), token);
             config.orgs[me.org.id] = {
                 name: me.org.name,
                 userName: me.user.name,
@@ -65,7 +68,7 @@ export function authCommands(io: Io): Command[] {
             const orgId = ref ? findOrg(config, ref) : config.currentOrg;
             const org = orgId ? config.orgs[orgId] : undefined;
             if (!orgId || !org) throw new CliError(ref ? `Not logged in to an org called "${safeText(ref)}".` : 'Not logged in.');
-            await storeFor(io, dir).delete(accountFor(orgId));
+            await storeFor(io, dir).delete(accountFor(orgId, org.apiUrl));
             delete config.orgs[orgId];
             if (config.currentOrg === orgId) config.currentOrg = Object.keys(config.orgs)[0] ?? null;
             saveConfig(dir, config);

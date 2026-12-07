@@ -94,6 +94,12 @@ export class CredentialStore {
     }
 }
 
-export function accountFor(orgId: string): string {
-    return `org:${orgId}`;
+/**
+ * The keychain account for a login: the org and the (normalised) API URL it
+ * was created for. Binding the API to the secret means a config file that
+ * names another API for the same org (a planted EGOS_CONFIG_DIR or
+ * XDG_CONFIG_HOME) finds no token, so the keychain token can't be sent there.
+ */
+export function accountFor(orgId: string, apiUrl: string): string {
+    return `org:${orgId}@${apiUrl}`;
 }

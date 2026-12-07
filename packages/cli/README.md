@@ -23,6 +23,8 @@ The token is checked with the API and stored in the OS keychain (Keychain on mac
 - A stored login only ever talks to the API it was created for. A `--api-url` or `EGOS_API_URL` naming another API is refused (exit 2) before anything is sent.
 - `EGOS_TOKEN` may use `EGOS_API_URL`, since both come from the same environment.
 - Every API URL must be `https`; plain `http` is allowed only to `localhost`, `127.0.0.1` or `[::1]`.
+- The keychain entry names the org **and** the API it was created for, so a config file that names another API (say, one planted through `EGOS_CONFIG_DIR` or `XDG_CONFIG_HOME`) finds no token to send.
+- On macOS and Linux the CLI refuses a config file or directory that belongs to another user or that others can write.
 
 Browser sign-in (`egos login` with OAuth, and `--device` for SSH sessions) comes in a later version.
 

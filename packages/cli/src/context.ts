@@ -97,7 +97,8 @@ export async function authenticatedClient(io: Io, options: GlobalOptions): Promi
             EXIT.usage,
         );
     }
-    const token = await storeFor(io, dir).get(accountFor(orgId), org.store);
+    // Looked up under the URL it will be sent to: a token stored for another API isn't found.
+    const token = await storeFor(io, dir).get(accountFor(orgId, apiUrl), org.store);
     if (!token) throw new CliError(`The token for ${safeText(org.name)} is missing. Log in again: egos login --with-token`, EXIT.auth);
     return { client: clientFor(io, token, apiUrl), apiUrl };
 }

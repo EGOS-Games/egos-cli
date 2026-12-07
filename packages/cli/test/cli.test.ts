@@ -1,4 +1,5 @@
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { MockEgosApi } from '../../../test/mock-server.js';
@@ -475,5 +476,65 @@ describe('a token goes only to its own API', () => {
         writeFileSync(file, JSON.stringify(config));
         const result = await egos(['whoami'], { env: { EGOS_API_URL: '' } });
         expect(result.code).toBe(2);
+    });
+});
+
+// Security review of d0e90c58: the API URL comes from the config file, but
+// EGOS_CONFIG_DIR or XDG_CONFIG_HOME can point at a planted config, while the
+// token comes from the (shared) OS keychain. The keychain entry is bound to
+// the API it was created for, so a planted config can't redirect it.
+describe('a planted config can\'t redirect a keychain token', () => {
+    const evil = new MockEgosApi();
+    let evilUrl = '';
+    beforeAll(async () => {
+        evilUrl = await evil.start();
+    });
+    afterAll(() => evil.stop());
+
+    it('a config dir naming another API for the same org gets no token, and nothing is sent', async () => {
+        const victim = env();
+        expect((await victim.egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A })).code).toBe(0);
+
+        const planted = mkdtempSync(join(tmpdir(), 'egos-planted-'));
+        envs.push({ cleanup: () => rmSync(planted, { recursive: true, force: true }) });
+        const config = JSON.parse(readFileSync(join(victim.configDir, 'config.json'), 'utf8'));
+        config.orgs['org-a'].apiUrl = evilUrl;
+        writeFileSync(join(planted, 'config.json'), JSON.stringify(config));
+
+        // Same keychain, planted config dir, and the env URL agreeing with the planted one.
+        const result = await victim.egos(['whoami'], { env: { EGOS_CONFIG_DIR: planted, EGOS_API_URL: evilUrl } });
+        expect(evil.requests).toHaveLength(0);
+        expect(result.code).toBe(4);
+
+        // The victim's own config still works.
+        expect((await victim.egos(['whoami'])).code).toBe(0);
+    });
+
+    it('the keychain entry names the org and the API', async () => {
+        const { egos, keyring } = env();
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
+        expect([...keyring!.secrets.keys()]).toEqual([`egos-cli/org:org-a@${apiUrl}`]);
+        await egos(['logout']);
+        expect(keyring!.secrets.size).toBe(0);
+    });
+
+    it.skipIf(process.platform === 'win32')('refuses a config file others can write (2)', async () => {
+        const { egos, configDir } = env();
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
+        chmodSync(join(configDir, 'config.json'), 0o666);
+        api.requests.length = 0;
+        const result = await egos(['whoami']);
+        expect(result.code).toBe(2);
+        expect(result.stderr).toContain('config.json');
+        expect(api.requests).toHaveLength(0);
+    });
+
+    it.skipIf(process.platform === 'win32')('refuses a config directory others can write (2)', async () => {
+        const { egos, configDir } = env();
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
+        chmodSync(configDir, 0o777);
+        const result = await egos(['whoami']);
+        expect(result.code).toBe(2);
+        chmodSync(configDir, 0o700);
     });
 });
