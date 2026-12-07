@@ -1,5 +1,8 @@
 // Downloads the EGOS API's OpenAPI document into spec/openapi.json.
-// Usage: node scripts/fetch-spec.mjs [--url <url>]
+// Usage: EGOS_TOKEN=egos_pat_… node scripts/fetch-spec.mjs [--url <url>]
+//
+// While the API is in limited access the spec is served only with a token:
+// without EGOS_TOKEN the API answers 404.
 import { writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
@@ -13,9 +16,12 @@ if (!url) {
     process.exit(2);
 }
 
-const response = await fetch(url, { headers: { accept: 'application/json' } });
+const headers = { accept: 'application/json' };
+if (process.env.EGOS_TOKEN) headers.authorization = `Bearer ${process.env.EGOS_TOKEN}`;
+const response = await fetch(url, { headers });
 if (!response.ok) {
-    console.error(`Could not fetch ${url}: HTTP ${response.status}`);
+    const hint = response.status === 404 && !process.env.EGOS_TOKEN ? ' (the API is in limited access: set EGOS_TOKEN to a personal access token)' : '';
+    console.error(`Could not fetch ${url}: HTTP ${response.status}${hint}`);
     process.exit(1);
 }
 const spec = await response.json();
