@@ -1,0 +1,318 @@
+import { existsSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { MockEgosApi } from '../../../test/mock-server.js';
+import { OPERATION_COMMANDS } from '../src/generated/commands.js';
+import { CLI_VERSION } from '../src/version.js';
+import { cliEnv, fakeKeyring } from './helpers.js';
+
+const A = 'egos_pat_org_a_read';
+const B = 'egos_pat_org_b_read';
+const api = new MockEgosApi();
+let apiUrl = '';
+const envs: Array<{ cleanup: () => void }> = [];
+
+function env(options: Parameters<typeof cliEnv>[1] = {}) {
+    const e = cliEnv(apiUrl, options);
+    envs.push(e);
+    return e;
+}
+
+beforeAll(async () => {
+    apiUrl = await api.start();
+    api.addToken(A, { orgId: 'org-a', orgName: 'Vault Rooms', userName: 'Ada Lovelace', role: 'gamemaster', scopes: ['egos:read'] });
+    api.addToken(B, { orgId: 'org-b', orgName: 'Lab Escapes', userName: 'Ada Lovelace', role: 'owner', scopes: ['egos:read', 'egos:write'] });
+});
+afterAll(() => api.stop());
+afterEach(() => {
+    api.requests.length = 0;
+    for (const op of api.operations) api.on(op.operationId, () => undefined);
+    while (envs.length) envs.pop()!.cleanup();
+});
+
+describe('egos --version and help', () => {
+    it('prints the version', async () => {
+        const { egos } = env();
+        const result = await egos(['--version']);
+        expect(result.code).toBe(0);
+        expect(result.stdout.trim()).toBe(CLI_VERSION);
+    });
+
+    it('lists every command from the spec in the help', async () => {
+        const { egos } = env();
+        const help = await egos(['--help']);
+        expect(help.code).toBe(0);
+        for (const op of OPERATION_COMMANDS) expect(help.stdout).toContain(op.command[0]);
+        const games = await egos(['games', '--help']);
+        expect(games.stdout).toContain('list');
+        expect(games.stdout).toContain('get');
+    });
+
+    it('answers an unknown command with a usage error (2)', async () => {
+        const { egos } = env();
+        const result = await egos(['nope']);
+        expect(result.code).toBe(2);
+        expect(result.stderr).toContain('unknown command');
+    });
+});
+
+describe('egos login --with-token', () => {
+    it('checks the token with the API, stores it and makes the org current', async () => {
+        const { egos, keyring, configDir } = env();
+        const result = await egos(['login', '--with-token'], { stdin: `${A}\n` });
+        expect(result.code).toBe(0);
+        expect(result.stdout).toContain('Logged in to Vault Rooms as Ada Lovelace (gamemaster)');
+        expect(result.stdout).toContain('OS keychain');
+        expect(api.callsTo('me.get')[0]?.headers.authorization).toBe(`Bearer ${A}`);
+        expect([...keyring!.secrets.values()]).toEqual([A]);
+        const config = JSON.parse(readFileSync(join(configDir, 'config.json'), 'utf8'));
+        expect(config.currentOrg).toBe('org-a');
+        expect(config.orgs['org-a']).toMatchObject({ name: 'Vault Rooms', userName: 'Ada Lovelace', role: 'gamemaster', store: 'keychain' });
+        // The token never lands in the config file.
+        expect(readFileSync(join(configDir, 'config.json'), 'utf8')).not.toContain(A);
+        expect(existsSync(join(configDir, 'credentials.json'))).toBe(false);
+    });
+
+    it('falls back to a 0600 file when the keychain fails', async () => {
+        const { egos, configDir } = env({ keyring: fakeKeyring({ broken: true }) });
+        const result = await egos(['login', '--with-token'], { stdin: A });
+        expect(result.code).toBe(0);
+        expect(result.stdout).toContain('credentials.json');
+        const file = join(configDir, 'credentials.json');
+        expect(readFileSync(file, 'utf8')).toContain(A);
+        if (process.platform !== 'win32') expect(statSync(file).mode & 0o777).toBe(0o600);
+        const whoami = await egos(['whoami']);
+        expect(whoami.code).toBe(0);
+        expect(whoami.stdout).toContain('Vault Rooms');
+    });
+
+    it('uses the file when EGOS_CREDENTIAL_STORE=file', async () => {
+        const { egos, keyring, configDir } = env({ env: { EGOS_CREDENTIAL_STORE: 'file' } });
+        expect((await egos(['login', '--with-token'], { stdin: A })).code).toBe(0);
+        expect(keyring!.secrets.size).toBe(0);
+        expect(readFileSync(join(configDir, 'credentials.json'), 'utf8')).toContain(A);
+    });
+
+    it('refuses a token the API refuses, and stores nothing (4)', async () => {
+        const { egos, configDir } = env();
+        const result = await egos(['login', '--with-token'], { stdin: 'egos_pat_not_valid' });
+        expect(result.code).toBe(4);
+        expect(result.stderr).toContain('refused');
+        expect(existsSync(join(configDir, 'config.json'))).toBe(false);
+    });
+
+    it('refuses something that isn\'t an EGOS token without calling the API (2)', async () => {
+        const { egos } = env();
+        const result = await egos(['login', '--with-token'], { stdin: 'ghp_abc123' });
+        expect(result.code).toBe(2);
+        expect(result.stderr).toContain('egos_pat_');
+        expect(api.requests).toHaveLength(0);
+    });
+
+    it('needs a token on stdin', async () => {
+        const { egos } = env();
+        const result = await egos(['login', '--with-token'], { stdin: '' });
+        expect(result.code).toBe(2);
+    });
+
+    it('says how to log in until browser sign-in exists', async () => {
+        const { egos } = env();
+        const result = await egos(['login']);
+        expect(result.code).toBe(2);
+        expect(result.stderr).toContain('--with-token');
+        expect(result.stderr).toContain('EGOS_TOKEN');
+    });
+});
+
+describe('orgs', () => {
+    it('keeps a login per org; org use switches, org list shows them', async () => {
+        const { egos } = env();
+        await egos(['login', '--with-token'], { stdin: A });
+        await egos(['login', '--with-token'], { stdin: B });
+
+        let list = await egos(['org', 'list']);
+        expect(list.code).toBe(0);
+        expect(list.stdout).toMatch(/\*\s+org-b\s+Lab Escapes/);
+        expect(list.stdout).toMatch(/\s{2}org-a\s+Vault Rooms/);
+
+        expect((await egos(['org', 'use', 'vault rooms'])).code).toBe(0);
+        list = await egos(['org', 'list', '--json']);
+        expect(JSON.parse(list.stdout)).toEqual([
+            expect.objectContaining({ id: 'org-a', name: 'Vault Rooms', current: true }),
+            expect.objectContaining({ id: 'org-b', name: 'Lab Escapes', current: false }),
+        ]);
+
+        await egos(['games', 'list']);
+        expect(api.callsTo('games.list').at(-1)?.headers.authorization).toBe(`Bearer ${A}`);
+        await egos(['games', 'list', '--org', 'org-b']);
+        expect(api.callsTo('games.list').at(-1)?.headers.authorization).toBe(`Bearer ${B}`);
+    });
+
+    it('refuses an org it has no login for', async () => {
+        const { egos } = env();
+        await egos(['login', '--with-token'], { stdin: A });
+        const result = await egos(['org', 'use', 'nowhere']);
+        expect(result.code).toBe(1);
+        expect(result.stderr).toContain('nowhere');
+    });
+
+    it('logout removes the token and the org', async () => {
+        const { egos, keyring } = env();
+        await egos(['login', '--with-token'], { stdin: A });
+        await egos(['login', '--with-token'], { stdin: B });
+        const out = await egos(['logout']);
+        expect(out.code).toBe(0);
+        expect(out.stdout).toContain('Lab Escapes');
+        expect([...keyring!.secrets.values()]).toEqual([A]);
+        const list = await egos(['org', 'list', '--json']);
+        expect(JSON.parse(list.stdout)).toEqual([expect.objectContaining({ id: 'org-a', current: true })]);
+    });
+});
+
+describe('commands from the spec', () => {
+    async function loggedIn() {
+        const e = env();
+        await e.egos(['login', '--with-token'], { stdin: A });
+        api.requests.length = 0;
+        return e;
+    }
+
+    it('registers every x-egos-cli command', async () => {
+        const { egos } = env();
+        for (const op of OPERATION_COMMANDS) {
+            const help = await egos([...op.command, '--help']);
+            expect(help.code, op.command.join(' ')).toBe(0);
+            expect(help.stdout).toContain(op.summary);
+        }
+    });
+
+    it('games list prints a table with the spec\'s columns', async () => {
+        const { egos } = await loggedIn();
+        api.on('games.list', () => ({ body: { items: [
+            { id: 'g1', name: 'The Alchemist\'s Vault', description: '', tags: [], published: true, difficulty: null, created: null, modified: '2026-12-01T10:00:00.000Z' },
+            { id: 'g2', name: 'Lab 7', description: '', tags: [], published: false, difficulty: null, created: null, modified: null },
+        ], nextCursor: null } }));
+        const result = await egos(['games', 'list']);
+        expect(result.code).toBe(0);
+        const lines = result.stdout.trimEnd().split('\n');
+        expect(lines[0]).toMatch(/^ID\s+NAME\s+PUBLISHED\s+MODIFIED$/);
+        expect(lines[1]).toMatch(/^g1\s+The Alchemist's Vault\s+true\s+2026-12-01T10:00:00.000Z$/);
+        expect(lines[2]).toMatch(/^g2\s+Lab 7\s+false\s*$/);
+    });
+
+    it('--json prints the API\'s answer', async () => {
+        const { egos } = await loggedIn();
+        const result = await egos(['games', 'list', '--json']);
+        expect(result.code).toBe(0);
+        const body = JSON.parse(result.stdout);
+        expect(body).toHaveProperty('items');
+        expect(body).toHaveProperty('nextCursor');
+    });
+
+    it('turns query parameters into options and path parameters into arguments', async () => {
+        const { egos } = await loggedIn();
+        await egos(['games', 'list', '--search', 'vault', '--limit', '5']);
+        expect(api.callsTo('games.list')[0]?.query).toEqual({ search: 'vault', limit: '5' });
+        await egos(['games', 'get', 'g42']);
+        expect(api.callsTo('games.get')[0]?.path).toBe('/games/g42');
+        await egos(['devices', 'list', '--include-ignored']);
+        expect(api.callsTo('devices.list')[0]?.query).toEqual({ includeIgnored: 'true' });
+        await egos(['bookings', 'list', '--status', 'CONFIRMED']);
+        expect(api.callsTo('bookings.list')[0]?.query).toEqual({ status: 'CONFIRMED' });
+    });
+
+    it('checks options before calling the API (2)', async () => {
+        const { egos } = await loggedIn();
+        const notANumber = await egos(['games', 'list', '--limit', 'lots']);
+        expect(notANumber.code).toBe(2);
+        const outOfRange = await egos(['games', 'list', '--limit', '500']);
+        expect(outOfRange.code).toBe(2);
+        const notAChoice = await egos(['bookings', 'list', '--status', 'MAYBE']);
+        expect(notAChoice.code).toBe(2);
+        const missingArgument = await egos(['games', 'get']);
+        expect(missingArgument.code).toBe(2);
+        expect(api.requests).toHaveLength(0);
+    });
+
+    it('--all follows every page; without it, says there is more', async () => {
+        const { egos } = await loggedIn();
+        const next = 'c'.repeat(24);
+        api.on('games.list', (req) => ({ body: req.query.cursor === next
+            ? { items: [{ id: 'g2', name: 'Two', description: '', tags: [], published: true, difficulty: null, created: null, modified: null }], nextCursor: null }
+            : { items: [{ id: 'g1', name: 'One', description: '', tags: [], published: true, difficulty: null, created: null, modified: null }], nextCursor: next } }));
+        const first = await egos(['games', 'list']);
+        expect(first.stdout).toContain('g1');
+        expect(first.stdout).not.toContain('g2');
+        expect(first.stderr).toContain(`--cursor ${next}`);
+        expect(first.stderr).toContain('--all');
+
+        const all = await egos(['games', 'list', '--all', '--json']);
+        expect(JSON.parse(all.stdout)).toEqual({ items: [expect.objectContaining({ id: 'g1' }), expect.objectContaining({ id: 'g2' })], nextCursor: null });
+    });
+
+    it('whoami shows one row', async () => {
+        const { egos } = await loggedIn();
+        const result = await egos(['whoami']);
+        expect(result.code).toBe(0);
+        expect(result.stdout).toMatch(/USER NAME\s+ORG NAME\s+ROLE/);
+        expect(result.stdout).toMatch(/Ada Lovelace\s+Vault Rooms\s+gamemaster/);
+    });
+
+    it('EGOS_TOKEN wins over the stored login', async () => {
+        const { egos } = await loggedIn();
+        await egos(['whoami'], { env: { EGOS_TOKEN: B } });
+        expect(api.callsTo('me.get').at(-1)?.headers.authorization).toBe(`Bearer ${B}`);
+    });
+
+    it('sends a CLI user agent', async () => {
+        const { egos } = await loggedIn();
+        await egos(['whoami']);
+        expect(api.callsTo('me.get')[0]?.headers['user-agent']).toMatch(new RegExp(`^egos-cli/${CLI_VERSION.replace(/\./g, '\\.')} egos-sdk/`));
+    });
+});
+
+describe('errors and exit codes', () => {
+    it('not logged in: says how, exit 4', async () => {
+        const { egos } = env();
+        const result = await egos(['games', 'list']);
+        expect(result.code).toBe(4);
+        expect(result.stderr).toContain('egos login --with-token');
+        expect(api.requests).toHaveLength(0);
+    });
+
+    it('a missing scope names it, exit 4', async () => {
+        const { egos } = env();
+        await egos(['login', '--with-token'], { stdin: A });
+        api.once('revenue.summary', { status: 403, headers: { 'content-type': 'application/problem+json' }, body: { type: 'about:blank', title: 'The token lacks a scope', status: 403, code: 'insufficient_scope', scope: 'egos:write' } });
+        const result = await egos(['revenue', 'summary']);
+        expect(result.code).toBe(4);
+        expect(result.stderr).toContain('egos:write');
+    });
+
+    it('not found and forbidden: the API\'s words and code, exit 1', async () => {
+        const { egos } = env();
+        await egos(['login', '--with-token'], { stdin: A });
+        api.once('games.get', { status: 404, headers: { 'content-type': 'application/problem+json', 'x-request-id': 'req-9' }, body: { type: 'about:blank', title: 'Not found', status: 404, code: 'not_found' } });
+        const result = await egos(['games', 'get', 'missing']);
+        expect(result.code).toBe(1);
+        expect(result.stderr).toContain('Not found (not_found)');
+        expect(result.stderr).toContain('req-9');
+    });
+
+    it('rate limited past the retries: says when to try again, exit 1', async () => {
+        const { egos } = env();
+        await egos(['login', '--with-token'], { stdin: A });
+        api.once('games.list', { status: 429, headers: { 'content-type': 'application/problem+json', 'retry-after': '600' }, body: { type: 'about:blank', title: 'Too many requests', status: 429, code: 'rate_limited' } });
+        const result = await egos(['games', 'list']);
+        expect(result.code).toBe(1);
+        expect(result.stderr).toContain('600 s');
+    });
+
+    it('a server it can\'t reach: says which, exit 1', async () => {
+        const { egos } = env();
+        await egos(['login', '--with-token'], { stdin: A });
+        const result = await egos(['whoami', '--api-url', 'http://127.0.0.1:9/api/v1']);
+        expect(result.code).toBe(1);
+        expect(result.stderr).toContain('http://127.0.0.1:9/api/v1');
+    });
+});
