@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { chmodSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Io } from './io.js';
 
@@ -32,6 +32,17 @@ export function ensureDir(dir: string): void {
     mkdirSync(dir, { recursive: true, mode: 0o700 });
 }
 
+/**
+ * Writes a file only the user can read: an existing file is set to 0600
+ * before anything is written into it, and a new one is created 0600. (On
+ * Windows the mode bits don't apply; the file inherits the ACL of the user's
+ * profile directory.)
+ */
+export function writePrivateFile(path: string, data: string): void {
+    if (existsSync(path)) chmodSync(path, 0o600);
+    writeFileSync(path, data, { mode: 0o600 });
+}
+
 export function loadConfig(dir: string): Config {
     try {
         const parsed = JSON.parse(readFileSync(join(dir, 'config.json'), 'utf8')) as Partial<Config>;
@@ -43,7 +54,7 @@ export function loadConfig(dir: string): Config {
 
 export function saveConfig(dir: string, config: Config): void {
     ensureDir(dir);
-    writeFileSync(join(dir, 'config.json'), `${JSON.stringify(config, null, 4)}\n`, { mode: 0o600 });
+    writePrivateFile(join(dir, 'config.json'), `${JSON.stringify(config, null, 4)}\n`);
 }
 
 /** The org `ref` names: its id, or its name (any case). Null when none or several match. */

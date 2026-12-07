@@ -1,7 +1,7 @@
-import { chmodSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { AsyncEntry } from '@napi-rs/keyring';
-import { ensureDir, type StoreKind } from './config.js';
+import { ensureDir, writePrivateFile, type StoreKind } from './config.js';
 
 /** One OS keychain entry (the shape of @napi-rs/keyring's AsyncEntry). */
 export interface KeyringEntry {
@@ -89,9 +89,8 @@ export class CredentialStore {
         if (token === undefined) delete tokens[account];
         else tokens[account] = token;
         ensureDir(this.dir);
-        writeFileSync(this.filePath, `${JSON.stringify({ tokens }, null, 4)}\n`, { mode: 0o600 });
-        // writeFileSync's mode applies only when it creates the file.
-        chmodSync(this.filePath, 0o600);
+        // The mode is set before the token is written, not after.
+        writePrivateFile(this.filePath, `${JSON.stringify({ tokens }, null, 4)}\n`);
     }
 }
 

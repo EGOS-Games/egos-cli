@@ -16,9 +16,41 @@ export function storeFor(io: Io, dir = configDir(io)): CredentialStore {
     return new CredentialStore(dir, io.keyring, io.env.EGOS_CREDENTIAL_STORE === 'file');
 }
 
-/** The API base: --api-url, then EGOS_API_URL, then the org's, then the public API. */
-export function apiUrlFor(io: Io, options: GlobalOptions, orgApiUrl?: string): string {
-    return options.apiUrl || io.env.EGOS_API_URL || orgApiUrl || DEFAULT_BASE_URL;
+/** Plain http is allowed to these hosts only: this machine. */
+const LOOPBACK_HOSTS = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/**
+ * An API base URL the CLI will send a token to: https, or plain http to this
+ * machine only, with no credentials in it. Returned normalized (no trailing
+ * slash) for comparing; anything else is a usage error.
+ */
+export function checkApiUrl(raw: string): string {
+    let url: URL;
+    try {
+        url = new URL(raw);
+    } catch {
+        throw new CliError(`Not a URL: "${safeText(raw)}". The API URL looks like https://studio.egos.games/api/v1.`, EXIT.usage);
+    }
+    if (url.username || url.password) throw new CliError('The API URL must not contain a user name or password.', EXIT.usage);
+    const secure = url.protocol === 'https:' || (url.protocol === 'http:' && LOOPBACK_HOSTS.has(url.hostname));
+    if (!secure) {
+        throw new CliError(`The API URL must use https (plain http only to localhost): ${safeText(raw)}`, EXIT.usage);
+    }
+    return url.toString().replace(/\/+$/, '');
+}
+
+/** The API URL asked for on this run, if any: --api-url, then EGOS_API_URL. */
+function requestedApiUrl(io: Io, options: GlobalOptions): string | undefined {
+    return options.apiUrl || io.env.EGOS_API_URL || undefined;
+}
+
+/**
+ * The API a new login sends its token to: --api-url on the command line, else
+ * the public API. EGOS_API_URL is ignored here, so a planted one (a repo's
+ * .envrc, a CI environment) can't receive a freshly pasted token.
+ */
+export function loginApiUrl(options: GlobalOptions): string {
+    return checkApiUrl(options.apiUrl || DEFAULT_BASE_URL);
 }
 
 export function clientFor(io: Io, token: string, apiUrl: string): EgosClient {
@@ -33,10 +65,19 @@ export function clientFor(io: Io, token: string, apiUrl: string): EgosClient {
     });
 }
 
-/** The client for a command: EGOS_TOKEN, else the stored login for --org or the current org. */
+/**
+ * The client for a command: EGOS_TOKEN, else the stored login for --org or the current org.
+ *
+ * A stored token goes only to the API it was created for (security review of
+ * #2): an --api-url or EGOS_API_URL naming another API is refused, so neither
+ * can send a keychain token to another host. EGOS_TOKEN may use EGOS_API_URL,
+ * since both come from the same environment; every URL must be https or
+ * loopback.
+ */
 export async function authenticatedClient(io: Io, options: GlobalOptions): Promise<{ client: EgosClient; apiUrl: string }> {
     if (io.env.EGOS_TOKEN) {
-        const apiUrl = apiUrlFor(io, options);
+        if (options.org) throw new CliError("--org can't be used with EGOS_TOKEN: the token decides the organization.", EXIT.usage);
+        const apiUrl = checkApiUrl(requestedApiUrl(io, options) ?? DEFAULT_BASE_URL);
         return { client: clientFor(io, io.env.EGOS_TOKEN, apiUrl), apiUrl };
     }
     const dir = configDir(io);
@@ -47,9 +88,17 @@ export async function authenticatedClient(io: Io, options: GlobalOptions): Promi
     if (!orgId || !org) {
         throw new CliError('Not logged in. Run `egos login --with-token` with a personal access token on stdin, or set EGOS_TOKEN.', EXIT.auth);
     }
+    const apiUrl = checkApiUrl(org.apiUrl);
+    const requested = requestedApiUrl(io, options);
+    if (requested !== undefined && checkApiUrl(requested) !== apiUrl) {
+        throw new CliError(
+            `The login for ${safeText(org.name)} only sends its token to ${safeText(apiUrl)}, not ${safeText(requested)}. `
+            + 'To use another API, set EGOS_TOKEN for it, or log in there: egos login --with-token --api-url <url>.',
+            EXIT.usage,
+        );
+    }
     const token = await storeFor(io, dir).get(accountFor(orgId), org.store);
     if (!token) throw new CliError(`The token for ${safeText(org.name)} is missing. Log in again: egos login --with-token`, EXIT.auth);
-    const apiUrl = apiUrlFor(io, options, org.apiUrl);
     return { client: clientFor(io, token, apiUrl), apiUrl };
 }
 

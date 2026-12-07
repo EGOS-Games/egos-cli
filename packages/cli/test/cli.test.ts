@@ -1,7 +1,8 @@
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { MockEgosApi } from '../../../test/mock-server.js';
+import { loginApiUrl } from '../src/context.js';
 import { OPERATION_COMMANDS } from '../src/generated/commands.js';
 import { CLI_VERSION } from '../src/version.js';
 import { cliEnv, fakeKeyring } from './helpers.js';
@@ -59,7 +60,7 @@ describe('egos --version and help', () => {
 describe('egos login --with-token', () => {
     it('checks the token with the API, stores it and makes the org current', async () => {
         const { egos, keyring, configDir } = env();
-        const result = await egos(['login', '--with-token'], { stdin: `${A}\n` });
+        const result = await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: `${A}\n` });
         expect(result.code).toBe(0);
         expect(result.stdout).toContain('Logged in to Vault Rooms as Ada Lovelace (gamemaster)');
         expect(result.stdout).toContain('OS keychain');
@@ -75,7 +76,7 @@ describe('egos login --with-token', () => {
 
     it('falls back to a 0600 file when the keychain fails', async () => {
         const { egos, configDir } = env({ keyring: fakeKeyring({ broken: true }) });
-        const result = await egos(['login', '--with-token'], { stdin: A });
+        const result = await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
         expect(result.code).toBe(0);
         expect(result.stdout).toContain('credentials.json');
         const file = join(configDir, 'credentials.json');
@@ -88,14 +89,14 @@ describe('egos login --with-token', () => {
 
     it('uses the file when EGOS_CREDENTIAL_STORE=file', async () => {
         const { egos, keyring, configDir } = env({ env: { EGOS_CREDENTIAL_STORE: 'file' } });
-        expect((await egos(['login', '--with-token'], { stdin: A })).code).toBe(0);
+        expect((await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A })).code).toBe(0);
         expect(keyring!.secrets.size).toBe(0);
         expect(readFileSync(join(configDir, 'credentials.json'), 'utf8')).toContain(A);
     });
 
     it('refuses a token the API refuses, and stores nothing (4)', async () => {
         const { egos, configDir } = env();
-        const result = await egos(['login', '--with-token'], { stdin: 'egos_pat_not_valid' });
+        const result = await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: 'egos_pat_not_valid' });
         expect(result.code).toBe(4);
         expect(result.stderr).toContain('refused');
         expect(existsSync(join(configDir, 'config.json'))).toBe(false);
@@ -103,7 +104,7 @@ describe('egos login --with-token', () => {
 
     it('refuses something that isn\'t an EGOS token without calling the API (2)', async () => {
         const { egos } = env();
-        const result = await egos(['login', '--with-token'], { stdin: 'ghp_abc123' });
+        const result = await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: 'ghp_abc123' });
         expect(result.code).toBe(2);
         expect(result.stderr).toContain('egos_pat_');
         expect(api.requests).toHaveLength(0);
@@ -111,7 +112,7 @@ describe('egos login --with-token', () => {
 
     it('needs a token on stdin', async () => {
         const { egos } = env();
-        const result = await egos(['login', '--with-token'], { stdin: '' });
+        const result = await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: '' });
         expect(result.code).toBe(2);
     });
 
@@ -127,8 +128,8 @@ describe('egos login --with-token', () => {
 describe('orgs', () => {
     it('keeps a login per org; org use switches, org list shows them', async () => {
         const { egos } = env();
-        await egos(['login', '--with-token'], { stdin: A });
-        await egos(['login', '--with-token'], { stdin: B });
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: B });
 
         let list = await egos(['org', 'list']);
         expect(list.code).toBe(0);
@@ -150,7 +151,7 @@ describe('orgs', () => {
 
     it('refuses an org it has no login for', async () => {
         const { egos } = env();
-        await egos(['login', '--with-token'], { stdin: A });
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
         const result = await egos(['org', 'use', 'nowhere']);
         expect(result.code).toBe(1);
         expect(result.stderr).toContain('nowhere');
@@ -158,8 +159,8 @@ describe('orgs', () => {
 
     it('logout removes the token and the org', async () => {
         const { egos, keyring } = env();
-        await egos(['login', '--with-token'], { stdin: A });
-        await egos(['login', '--with-token'], { stdin: B });
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: B });
         const out = await egos(['logout']);
         expect(out.code).toBe(0);
         expect(out.stdout).toContain('Lab Escapes');
@@ -172,7 +173,7 @@ describe('orgs', () => {
 describe('commands from the spec', () => {
     async function loggedIn() {
         const e = env();
-        await e.egos(['login', '--with-token'], { stdin: A });
+        await e.egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
         api.requests.length = 0;
         return e;
     }
@@ -282,7 +283,7 @@ describe('errors and exit codes', () => {
 
     it('a missing scope names it, exit 4', async () => {
         const { egos } = env();
-        await egos(['login', '--with-token'], { stdin: A });
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
         api.once('revenue.summary', { status: 403, headers: { 'content-type': 'application/problem+json' }, body: { type: 'about:blank', title: 'The token lacks a scope', status: 403, code: 'insufficient_scope', scope: 'egos:write' } });
         const result = await egos(['revenue', 'summary']);
         expect(result.code).toBe(4);
@@ -291,7 +292,7 @@ describe('errors and exit codes', () => {
 
     it('not found and forbidden: the API\'s words and code, exit 1', async () => {
         const { egos } = env();
-        await egos(['login', '--with-token'], { stdin: A });
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
         api.once('games.get', { status: 404, headers: { 'content-type': 'application/problem+json', 'x-request-id': 'req-9' }, body: { type: 'about:blank', title: 'Not found', status: 404, code: 'not_found' } });
         const result = await egos(['games', 'get', 'missing']);
         expect(result.code).toBe(1);
@@ -301,7 +302,7 @@ describe('errors and exit codes', () => {
 
     it('rate limited past the retries: says when to try again, exit 1', async () => {
         const { egos } = env();
-        await egos(['login', '--with-token'], { stdin: A });
+        await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
         api.once('games.list', { status: 429, headers: { 'content-type': 'application/problem+json', 'retry-after': '600' }, body: { type: 'about:blank', title: 'Too many requests', status: 429, code: 'rate_limited' } });
         const result = await egos(['games', 'list']);
         expect(result.code).toBe(1);
@@ -310,8 +311,7 @@ describe('errors and exit codes', () => {
 
     it('a server it can\'t reach: says which, exit 1', async () => {
         const { egos } = env();
-        await egos(['login', '--with-token'], { stdin: A });
-        const result = await egos(['whoami', '--api-url', 'http://127.0.0.1:9/api/v1']);
+        const result = await egos(['whoami'], { env: { EGOS_TOKEN: A, EGOS_API_URL: 'http://127.0.0.1:9/api/v1' } });
         expect(result.code).toBe(1);
         expect(result.stderr).toContain('http://127.0.0.1:9/api/v1');
     });
@@ -326,7 +326,7 @@ describe('terminal escape sequences from the API', () => {
 
     async function loggedIn() {
         const e = env();
-        await e.egos(['login', '--with-token'], { stdin: A });
+        await e.egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A });
         return e;
     }
 
@@ -363,7 +363,7 @@ describe('terminal escape sequences from the API', () => {
     it('an org and user name from the API are escaped in login and org list', async () => {
         const { egos } = env();
         api.addToken('egos_pat_nasty', { orgId: 'org-n', orgName: `Evil${ESC}[2J Org`, userName: `Mal${ESC}]0;x${'\u0007'}lory` });
-        const login = await egos(['login', '--with-token'], { stdin: 'egos_pat_nasty' });
+        const login = await egos(['login', '--with-token', '--api-url', apiUrl], { stdin: 'egos_pat_nasty' });
         expect(login.code).toBe(0);
         expect(login.stdout).not.toMatch(RAW_CONTROL);
         expect(login.stdout).toContain(String.raw`Evil\u001b[2J Org`);
@@ -378,5 +378,102 @@ describe('terminal escape sequences from the API', () => {
         api.on('games.list', () => ({ body: { items: [{ id: 'g1', name: 'One', description: '', tags: [], published: true, difficulty: null, created: null, modified: null }], nextCursor: `abc${ESC}[2J` } }));
         const result = await egos(['games', 'list']);
         expect(result.stderr).not.toMatch(RAW_CONTROL);
+    });
+});
+
+// Security review of #2 (MAJOR): a stored token goes only to the API it was
+// created for, so a planted EGOS_API_URL (a repo's .envrc, a CI environment)
+// or --api-url can't send it to another host; and never over plain http to a
+// host other than this machine.
+describe('a token goes only to its own API', () => {
+    const evil = new MockEgosApi();
+    let evilUrl = '';
+    beforeAll(async () => {
+        evilUrl = await evil.start();
+    });
+    afterAll(() => evil.stop());
+    afterEach(() => {
+        evil.requests.length = 0;
+    });
+
+    async function loggedIn() {
+        const e = env();
+        expect((await e.egos(['login', '--with-token', '--api-url', apiUrl], { stdin: A })).code).toBe(0);
+        api.requests.length = 0;
+        return e;
+    }
+
+    it('refuses EGOS_API_URL pointing a stored login elsewhere, before any request (2)', async () => {
+        const { egos } = await loggedIn();
+        const result = await egos(['games', 'list'], { env: { EGOS_API_URL: evilUrl } });
+        expect(result.code).toBe(2);
+        expect(result.stderr).toContain(apiUrl);
+        expect(evil.requests).toHaveLength(0);
+        expect(api.requests).toHaveLength(0);
+    });
+
+    it('refuses --api-url pointing a stored login elsewhere (2)', async () => {
+        const { egos } = await loggedIn();
+        const result = await egos(['whoami', '--api-url', evilUrl]);
+        expect(result.code).toBe(2);
+        expect(evil.requests).toHaveLength(0);
+    });
+
+    it('allows naming the login\'s own API, with or without a trailing slash', async () => {
+        const { egos } = await loggedIn();
+        expect((await egos(['whoami', '--api-url', `${apiUrl}/`])).code).toBe(0);
+    });
+
+    it('login ignores EGOS_API_URL: the token goes to the default API or an explicit --api-url only', async () => {
+        const { egos } = env();
+        const result = await egos(['login', '--with-token', '--api-url', evilUrl], { stdin: 'egos_pat_x', env: { EGOS_API_URL: apiUrl } });
+        // The explicit flag is what counts: the evil server (which knows no token) was asked, not the env one.
+        expect(evil.callsTo('me.get')).toHaveLength(1);
+        expect(result.code).toBe(4);
+        // Without --api-url, login uses the public API and never EGOS_API_URL: loginApiUrl
+        // takes no environment at all. (Not run end to end: it would reach the real API.)
+        expect(loginApiUrl({})).toBe('https://studio.egos.games/api/v1');
+        expect(loginApiUrl({ apiUrl: `${evilUrl}/` })).toBe(evilUrl);
+    });
+
+    it.each([
+        ['plain http to another host', 'http://api.example.test/api/v1'],
+        ['another scheme', 'ftp://example.test/api/v1'],
+        ['credentials in the URL', 'https://user:pass@example.test/api/v1'],
+        ['not a URL', 'not a url'],
+        ['a lookalike of loopback', 'http://127.0.0.1.example.test/api/v1'],
+    ])('refuses %s, without sending the token (2)', async (_label, url) => {
+        const { egos } = env();
+        const viaFlag = await egos(['login', '--with-token', '--api-url', url], { stdin: A });
+        expect(viaFlag.code).toBe(2);
+        const viaToken = await egos(['whoami'], { env: { EGOS_TOKEN: A, EGOS_API_URL: url } });
+        expect(viaToken.code).toBe(2);
+        expect(viaToken.stderr).toMatch(/https|URL/);
+    });
+
+    it('EGOS_TOKEN may use EGOS_API_URL (both come from the same environment)', async () => {
+        const { egos } = env();
+        evil.addToken('egos_pat_evil_ci', {});
+        const result = await egos(['whoami'], { env: { EGOS_TOKEN: 'egos_pat_evil_ci', EGOS_API_URL: evilUrl } });
+        expect(result.code).toBe(0);
+        expect(evil.callsTo('me.get')).toHaveLength(1);
+    });
+
+    it('refuses --org with EGOS_TOKEN: the token decides the org (2)', async () => {
+        const { egos } = env();
+        const result = await egos(['whoami', '--org', 'org-b'], { env: { EGOS_TOKEN: A } });
+        expect(result.code).toBe(2);
+        expect(result.stderr).toContain('EGOS_TOKEN');
+        expect(api.requests).toHaveLength(0);
+    });
+
+    it('refuses a stored API URL that was tampered with to plain http elsewhere (2)', async () => {
+        const { egos, configDir } = await loggedIn();
+        const file = join(configDir, 'config.json');
+        const config = JSON.parse(readFileSync(file, 'utf8'));
+        config.orgs['org-a'].apiUrl = 'http://api.example.test/api/v1';
+        writeFileSync(file, JSON.stringify(config));
+        const result = await egos(['whoami'], { env: { EGOS_API_URL: '' } });
+        expect(result.code).toBe(2);
     });
 });

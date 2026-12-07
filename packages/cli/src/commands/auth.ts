@@ -2,7 +2,7 @@ import { Command } from 'commander';
 import { EgosApiError, unwrap } from '@egos/sdk';
 import { configDir, findOrg, loadConfig, saveConfig } from '../config.js';
 import { accountFor } from '../credentials.js';
-import { apiUrlFor, clientFor, describeApiError, storeFor, type GlobalOptions } from '../context.js';
+import { clientFor, describeApiError, loginApiUrl, storeFor, type GlobalOptions } from '../context.js';
 import { CliError, EXIT, type Io } from '../io.js';
 import { safeText } from '../output.js';
 
@@ -12,6 +12,7 @@ export function authCommands(io: Io): Command[] {
     const login = new Command('login')
         .description('Log in to an EGOS organization with a personal access token')
         .option('--with-token', 'read a personal access token (egos_pat_…) from stdin')
+        .addHelpText('after', '\nThe token is sent to the public API, or to the one given with --api-url on the command line (https, or http to localhost). EGOS_API_URL is not used for a login, and a stored login only ever talks to the API it was created for.')
         .addHelpText('after', '\nCreate a token in EGOS Studio: Settings, AI & API access. In CI, set EGOS_TOKEN instead of logging in.\nBrowser sign-in comes with OAuth in a later version.')
         .action(async (options: { withToken?: boolean }, command: Command) => {
             const globals = command.optsWithGlobals<GlobalOptions>();
@@ -25,7 +26,8 @@ export function authCommands(io: Io): Command[] {
                 throw new CliError('That isn\'t an EGOS token: it should start with egos_pat_ (a personal access token) or egos_at_.', EXIT.usage);
             }
 
-            const apiUrl = apiUrlFor(io, globals);
+            // Only the default API or an explicit --api-url: never EGOS_API_URL.
+            const apiUrl = loginApiUrl(globals);
             let me;
             try {
                 me = await unwrap(clientFor(io, token, apiUrl).GET('/me'));

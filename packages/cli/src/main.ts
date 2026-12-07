@@ -12,7 +12,7 @@ function program(io: Io): Command {
         .version(CLI_VERSION, '-v, --version')
         .option('--json', 'print the API\'s answer as JSON')
         .option('--org <org>', 'act in this org (id or name) instead of the current one')
-        .option('--api-url <url>', 'the API base URL (default: EGOS_API_URL, else https://studio.egos.games/api/v1)')
+        .option('--api-url <url>', 'the API base URL (https). A stored login only talks to its own API; with EGOS_TOKEN, the default is EGOS_API_URL, else https://studio.egos.games/api/v1')
         .showHelpAfterError('(add --help for usage)')
         .enablePositionalOptions(false);
     for (const command of [...authCommands(io), orgCommand(io), ...operationCommands(io)]) egos.addCommand(command);

@@ -1,4 +1,4 @@
-import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -58,6 +58,15 @@ describe('CredentialStore', () => {
         await new CredentialStore(dir, null).set('org:a', 'egos_pat_old');
         await new CredentialStore(dir, keyring.factory).set('org:a', 'egos_pat_new');
         expect(JSON.parse(readFileSync(join(dir, 'credentials.json'), 'utf8'))).toEqual({ tokens: {} });
+    });
+
+    it.skipIf(process.platform === 'win32')('tightens an existing, looser file to 0600 before writing a token', async () => {
+        const dir = tempDir();
+        const store = new CredentialStore(dir, null);
+        writeFileSync(store.filePath, '{"tokens":{}}', { mode: 0o644 });
+        expect(statSync(store.filePath).mode & 0o777).toBe(0o644);
+        await store.set('org:a', 'egos_pat_1');
+        expect(statSync(store.filePath).mode & 0o777).toBe(0o600);
     });
 
     it('honours a preference for the file', async () => {

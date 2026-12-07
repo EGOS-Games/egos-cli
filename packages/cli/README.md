@@ -15,7 +15,14 @@ egos login --with-token < token.txt
 egos whoami
 ```
 
-The token is checked with the API and stored in the OS keychain (Keychain on macOS, Credential Manager on Windows, the Secret Service on Linux). Where there is no keychain, it goes in `credentials.json` in the config directory, readable by you only (mode 0600). Set `EGOS_CREDENTIAL_STORE=file` to always use the file.
+The token is checked with the API and stored in the OS keychain (Keychain on macOS, Credential Manager on Windows, the Secret Service on Linux). Where there is no keychain, it goes in `credentials.json` in the config directory, readable by you only: mode 0600 in a 0700 directory on macOS and Linux. On Windows, file modes don't apply; the file is in your own profile (`%APPDATA%\egos`), so it has that folder's access list: you, Administrators and SYSTEM. Set `EGOS_CREDENTIAL_STORE=file` to always use the file.
+
+### Which API a token goes to
+
+- `egos login` sends the token to the public API, or to the one you give with `--api-url` on the command line. It never uses `EGOS_API_URL`, so a value planted in a repo's `.envrc` or a CI environment can't receive a token you paste.
+- A stored login only ever talks to the API it was created for. A `--api-url` or `EGOS_API_URL` naming another API is refused (exit 2) before anything is sent.
+- `EGOS_TOKEN` may use `EGOS_API_URL`, since both come from the same environment.
+- Every API URL must be `https`; plain `http` is allowed only to `localhost`, `127.0.0.1` or `[::1]`.
 
 Browser sign-in (`egos login` with OAuth, and `--device` for SSH sessions) comes in a later version.
 
@@ -32,7 +39,7 @@ A token belongs to one organization. Log in once per org; the last one becomes c
 ```sh
 egos org list                 # * marks the current one
 egos org use "Vault Rooms"    # by name or id
-egos games list --org org-b   # one command in another org
+egos games list --org org-b   # one command in another org (not with EGOS_TOKEN: the token decides the org)
 egos logout                   # forget the current org's token
 ```
 
@@ -72,7 +79,7 @@ Tables by default; `--json` prints the API's answer as JSON, for scripts.
 | Variable | |
 |---|---|
 | `EGOS_TOKEN` | A token to use instead of the stored login |
-| `EGOS_API_URL` | The API base URL (default `https://studio.egos.games/api/v1`) |
+| `EGOS_API_URL` | The API base URL for `EGOS_TOKEN` (default `https://studio.egos.games/api/v1`). Not used by `egos login`, and a stored login refuses one that names another API |
 | `EGOS_CONFIG_DIR` | The config directory (default `%APPDATA%\egos` on Windows, else `$XDG_CONFIG_HOME/egos` or `~/.config/egos`) |
 | `EGOS_CREDENTIAL_STORE` | `file` to keep tokens in the config directory instead of the keychain |
 
