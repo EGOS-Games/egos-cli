@@ -4,6 +4,7 @@ import { configDir, findOrg, loadConfig, saveConfig } from '../config.js';
 import { accountFor } from '../credentials.js';
 import { apiUrlFor, clientFor, describeApiError, storeFor, type GlobalOptions } from '../context.js';
 import { CliError, EXIT, type Io } from '../io.js';
+import { safeText } from '../output.js';
 
 const TOKEN_PREFIXES = ['egos_pat_', 'egos_at_'];
 
@@ -50,7 +51,7 @@ export function authCommands(io: Io): Command[] {
             config.currentOrg = me.org.id;
             saveConfig(dir, config);
             const where = store === 'keychain' ? 'the OS keychain' : storeFor(io, dir).filePath;
-            io.stdout(`Logged in to ${me.org.name} as ${me.user.name} (${me.role}). Scopes: ${me.scopes.join(', ') || 'none'}. Token stored in ${where}.\n`);
+            io.stdout(`Logged in to ${safeText(me.org.name)} as ${safeText(me.user.name)} (${safeText(me.role)}). Scopes: ${safeText(me.scopes.join(', ') || 'none')}. Token stored in ${safeText(where)}.\n`);
         });
 
     const logout = new Command('logout')
@@ -61,12 +62,12 @@ export function authCommands(io: Io): Command[] {
             const config = loadConfig(dir);
             const orgId = ref ? findOrg(config, ref) : config.currentOrg;
             const org = orgId ? config.orgs[orgId] : undefined;
-            if (!orgId || !org) throw new CliError(ref ? `Not logged in to an org called "${ref}".` : 'Not logged in.');
+            if (!orgId || !org) throw new CliError(ref ? `Not logged in to an org called "${safeText(ref)}".` : 'Not logged in.');
             await storeFor(io, dir).delete(accountFor(orgId));
             delete config.orgs[orgId];
             if (config.currentOrg === orgId) config.currentOrg = Object.keys(config.orgs)[0] ?? null;
             saveConfig(dir, config);
-            io.stdout(`Logged out of ${org.name}. The token still works until it expires or is revoked in EGOS Studio.\n`);
+            io.stdout(`Logged out of ${safeText(org.name)}. The token still works until it expires or is revoked in EGOS Studio.\n`);
         });
 
     return [login, logout];

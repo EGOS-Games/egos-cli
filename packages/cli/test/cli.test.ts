@@ -316,3 +316,67 @@ describe('errors and exit codes', () => {
         expect(result.stderr).toContain('http://127.0.0.1:9/api/v1');
     });
 });
+
+// Security review of #2: values from the API (game names, error titles,
+// org names) must never reach the terminal as escape or control sequences.
+describe('terminal escape sequences from the API', () => {
+    const ESC = '\u001b';
+    const nasty = `Vault${ESC}]0;pwned${'\u0007'}${ESC}[2J${ESC}[31mRED\rOVER\u009b31m\u202Eevil`;
+    const RAW_CONTROL = /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/;
+
+    async function loggedIn() {
+        const e = env();
+        await e.egos(['login', '--with-token'], { stdin: A });
+        return e;
+    }
+
+    it('a table cell shows the escape instead of sending it', async () => {
+        const { egos } = await loggedIn();
+        api.on('games.list', () => ({ body: { items: [{ id: 'g1', name: nasty, description: '', tags: [], published: true, difficulty: null, created: null, modified: null }], nextCursor: null } }));
+        const result = await egos(['games', 'list']);
+        expect(result.code).toBe(0);
+        expect(result.stdout).not.toMatch(RAW_CONTROL);
+        expect(result.stdout).toContain(String.raw`Vault\u001b]0;pwned\u0007\u001b[2J\u001b[31mRED\u000dOVER\u009b31m\u202eevil`);
+    });
+
+    it('--json stays valid JSON with the exact value, and no raw control bytes', async () => {
+        const { egos } = await loggedIn();
+        api.on('games.list', () => ({ body: { items: [{ id: 'g1', name: nasty, description: '', tags: [], published: true, difficulty: null, created: null, modified: null }], nextCursor: null } }));
+        const result = await egos(['games', 'list', '--json']);
+        expect(result.stdout).not.toMatch(RAW_CONTROL);
+        expect(JSON.parse(result.stdout).items[0].name).toBe(nasty);
+    });
+
+    it('an error title and its issues are escaped on stderr', async () => {
+        const { egos } = await loggedIn();
+        api.once('games.get', { status: 404, headers: { 'content-type': 'application/problem+json', 'x-request-id': 'req-7' }, body: { type: 'about:blank', title: `Not ${ESC}[31mfound`, status: 404, code: 'not_found' } });
+        const notFound = await egos(['games', 'get', 'g1']);
+        expect(notFound.stderr).not.toMatch(RAW_CONTROL);
+        expect(notFound.stderr).toContain(String.raw`Not \u001b[31mfound (not_found)`);
+        api.once('games.list', { status: 400, headers: { 'content-type': 'application/problem+json' }, body: { type: 'about:blank', title: 'Bad', status: 400, code: 'invalid_input', issues: [{ path: `x${ESC}[2J`, message: `bad\r\nerror: fake line` }] } });
+        const invalid = await egos(['games', 'list']);
+        expect(invalid.stderr).not.toMatch(RAW_CONTROL);
+        // An API newline can't start a line of its own that looks like the CLI's.
+        expect(invalid.stderr).not.toMatch(/^error: fake line/m);
+    });
+
+    it('an org and user name from the API are escaped in login and org list', async () => {
+        const { egos } = env();
+        api.addToken('egos_pat_nasty', { orgId: 'org-n', orgName: `Evil${ESC}[2J Org`, userName: `Mal${ESC}]0;x${'\u0007'}lory` });
+        const login = await egos(['login', '--with-token'], { stdin: 'egos_pat_nasty' });
+        expect(login.code).toBe(0);
+        expect(login.stdout).not.toMatch(RAW_CONTROL);
+        expect(login.stdout).toContain(String.raw`Evil\u001b[2J Org`);
+        const list = await egos(['org', 'list']);
+        expect(list.stdout).not.toMatch(RAW_CONTROL);
+        const use = await egos(['org', 'use', 'org-n']);
+        expect(use.stdout).not.toMatch(RAW_CONTROL);
+    });
+
+    it('a next cursor from the API is escaped in the hint', async () => {
+        const { egos } = await loggedIn();
+        api.on('games.list', () => ({ body: { items: [{ id: 'g1', name: 'One', description: '', tags: [], published: true, difficulty: null, created: null, modified: null }], nextCursor: `abc${ESC}[2J` } }));
+        const result = await egos(['games', 'list']);
+        expect(result.stderr).not.toMatch(RAW_CONTROL);
+    });
+});

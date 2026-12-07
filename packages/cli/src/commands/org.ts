@@ -2,7 +2,7 @@ import { Command } from 'commander';
 import { configDir, findOrg, loadConfig, saveConfig } from '../config.js';
 import type { GlobalOptions } from '../context.js';
 import { CliError, type Io } from '../io.js';
-import { json, table } from '../output.js';
+import { json, safeText, table } from '../output.js';
 
 export function orgCommand(io: Io): Command {
     const org = new Command('org').description('The organizations you are logged in to');
@@ -37,10 +37,10 @@ export function orgCommand(io: Io): Command {
             const dir = configDir(io);
             const config = loadConfig(dir);
             const orgId = findOrg(config, ref);
-            if (!orgId) throw new CliError(`Not logged in to an org called "${ref}". See egos org list, or log in to it with egos login --with-token.`);
+            if (!orgId) throw new CliError(`Not logged in to an org called "${safeText(ref)}". See egos org list, or log in to it with egos login --with-token.`);
             config.currentOrg = orgId;
             saveConfig(dir, config);
-            io.stdout(`Now using ${config.orgs[orgId]!.name}.\n`);
+            io.stdout(`Now using ${safeText(config.orgs[orgId]!.name)}.\n`);
         });
 
     return org;

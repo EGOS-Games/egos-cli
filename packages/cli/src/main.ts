@@ -3,6 +3,7 @@ import { authCommands } from './commands/auth.js';
 import { operationCommands } from './commands/operations.js';
 import { orgCommand } from './commands/org.js';
 import { CliError, EXIT, type Io } from './io.js';
+import { safeOutput } from './output.js';
 import { CLI_VERSION } from './version.js';
 
 function program(io: Io): Command {
@@ -26,8 +27,17 @@ function program(io: Io): Command {
     return egos;
 }
 
-/** Runs the CLI with `argv` (without node and the script) and returns the exit code. */
-export async function run(argv: string[], io: Io): Promise<number> {
+/**
+ * Runs the CLI with `argv` (without node and the script) and returns the exit code.
+ * Everything it writes goes through `safeOutput`, so no control sequence from
+ * the API can reach the terminal (values are also escaped where they're printed).
+ */
+export async function run(argv: string[], rawIo: Io): Promise<number> {
+    const io: Io = {
+        ...rawIo,
+        stdout: (text) => rawIo.stdout(safeOutput(text)),
+        stderr: (text) => rawIo.stderr(safeOutput(text)),
+    };
     try {
         await program(io).parseAsync(argv, { from: 'user' });
         return EXIT.ok;

@@ -3,7 +3,7 @@ import { unwrap } from '@egos/sdk';
 import { authenticatedClient, describeApiError, type GlobalOptions } from '../context.js';
 import { OPERATION_COMMANDS, type CommandParameter, type OperationCommand } from '../generated/commands.js';
 import type { Io } from '../io.js';
-import { json, table } from '../output.js';
+import { json, safeText, table } from '../output.js';
 
 /** `includeIgnored` → `include-ignored`. */
 function kebab(name: string): string {
@@ -85,7 +85,7 @@ function action(io: Io, op: OperationCommand, pathParams: CommandParameter[], qu
         const rows = list ? list.items : [body];
         if (rows.length === 0) io.stderr('No results.\n');
         else io.stdout(table(rows, op.columns.length > 0 ? op.columns : Object.keys(rows[0] as object)));
-        if (list?.nextCursor) io.stderr(`More results: add --cursor ${list.nextCursor}, or --all for every page.\n`);
+        if (list?.nextCursor) io.stderr(`More results: add --cursor ${safeText(list.nextCursor)}, or --all for every page.\n`);
     };
 }
 
