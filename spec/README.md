@@ -8,7 +8,8 @@ pnpm generate          # regenerate packages/sdk/src/generated and packages/cli/
 pnpm check:generated   # what CI runs: fails if the generated files are out of date
 ```
 
-To update the snapshot from the live API, run `pnpm spec:fetch` (or `pnpm spec:fetch -- --url <url>`), then
-`pnpm generate`, and commit the spec and the generated files together.
+To update the snapshot from the live API, run `EGOS_TOKEN=egos_pat_… pnpm spec:fetch` (or add `-- --url <url>`),
+then `pnpm generate`, and commit the spec and the generated files together. While the API is in limited access
+the spec is served only with a token: without `EGOS_TOKEN` the fetch gets a 404.
 
 Snapshot: API version 1.0.0, read operations (games, flows, usages, devices, sessions, bookings, revenue, media, me).
