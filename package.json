@@ -14,6 +14,7 @@
         "typecheck": "pnpm -r run typecheck",
         "build": "pnpm -r run build",
         "test": "pnpm -r run test",
+        "test:e2e": "pnpm --filter @egos/sdk run test:e2e",
         "spec:fetch": "node scripts/fetch-spec.mjs"
     },
     "devDependencies": {
