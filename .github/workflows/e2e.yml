@@ -1,0 +1,42 @@
+name: Live e2e
+
+# The SDK against the dev API (packages/sdk/test/e2e). Needs the repository
+# secret EGOS_E2E_TOKEN: a personal access token with egos:read only, of a
+# test org on dev that has the public API on. Without it every test is
+# skipped and the job passes. EGOS_E2E_BASE_URL (a repository variable) may
+# point it elsewhere; the default is https://dev.egos.games/api/v1, and
+# production is refused.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    name: SDK against dev
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@fc06bc1257f339d1d5d8b3a19a8cae5388b55320 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Live e2e (skipped without EGOS_E2E_TOKEN)
+        run: pnpm run test:e2e
+        env:
+          EGOS_E2E_TOKEN: ${{ secrets.EGOS_E2E_TOKEN }}
+          EGOS_E2E_BASE_URL: ${{ vars.EGOS_E2E_BASE_URL }}
