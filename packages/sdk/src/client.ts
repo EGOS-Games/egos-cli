@@ -1,7 +1,7 @@
 import createClient, { type Client } from 'openapi-fetch';
 import type { paths } from './generated/schema.js';
 import { EgosApiError } from './errors.js';
-import { RETRY_STATUSES, retryDelayMs } from './retry.js';
+import { isRetryable, retryDelayMs } from './retry.js';
 import { SDK_VERSION } from './version.js';
 
 /** The public EGOS API. */
@@ -95,7 +95,7 @@ export function createEgosClient(options: EgosClientOptions): EgosClient {
                     onDeprecation({ method: input.method, path, deprecation, sunset: response.headers.get('sunset') ?? undefined, link: response.headers.get('link') ?? undefined });
                 }
             }
-            if (!RETRY_STATUSES.has(response.status) || attempt >= maxRetries) return response;
+            if (attempt >= maxRetries || !(await isRetryable(response))) return response;
             const delay = await retryDelayMs(response, attempt, random);
             if (delay > maxRetryDelayMs) return response;
             await response.body?.cancel();

@@ -134,6 +134,13 @@ describe('retries on 429 and 503', () => {
         expect(api.callsTo('games.list')).toHaveLength(2);
     });
 
+    it('retries a 500 whose code is unavailable (the EGOS cloud\'s answer, egos-cloud#1980)', async () => {
+        api.once('games.list', { status: 500, headers: { 'content-type': 'application/problem+json', 'retry-after': '2' }, body: { type: 'about:blank', title: 'Unavailable', status: 500, code: 'unavailable' } });
+        await unwrap(client().GET('/games'));
+        expect(api.callsTo('games.list')).toHaveLength(2);
+        expect(sleeps).toEqual([2000]);
+    });
+
     it('gives up after maxRetries and throws the last answer', async () => {
         api.once('games.list', limited({ 'retry-after': '1' }), limited({ 'retry-after': '1' }), limited({ 'retry-after': '1' }));
         const error = (await unwrap(client({ maxRetries: 2 }).GET('/games')).catch((e: unknown) => e)) as EgosApiError;
