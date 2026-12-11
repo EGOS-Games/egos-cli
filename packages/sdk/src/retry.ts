@@ -1,6 +1,23 @@
 /** Statuses the client waits on and tries again: the server didn't act on the request. */
 export const RETRY_STATUSES = new Set([429, 503]);
 
+/**
+ * Whether to wait and try `response` again: a status in RETRY_STATUSES, or a
+ * 500 whose problem code is `unavailable`. The EGOS cloud answers
+ * "unavailable" as a 500, because its host replaces any 502, 503 or 504 with
+ * its own page (egos-cloud#1980); 503 stays for other servers.
+ */
+export async function isRetryable(response: Response): Promise<boolean> {
+    if (RETRY_STATUSES.has(response.status)) return true;
+    if (response.status !== 500) return false;
+    try {
+        const body = (await response.clone().json()) as { code?: unknown };
+        return body.code === 'unavailable';
+    } catch {
+        return false;
+    }
+}
+
 /** Seconds from a Retry-After header: a number of seconds, or an HTTP date. */
 function retryAfterHeader(value: string | null, now: number): number | undefined {
     if (!value) return undefined;
