@@ -1,0 +1,43 @@
+{
+    "name": "@egos/sdk",
+    "version": "0.1.0",
+    "description": "Typed client for the EGOS public API: generated types, retries on 429, pagination and Idempotency-Key.",
+    "license": "MIT",
+    "type": "module",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist",
+        "README.md"
+    ],
+    "engines": {
+        "node": ">=20"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/EGOS-Games/egos-cli.git",
+        "directory": "packages/sdk"
+    },
+    "publishConfig": {
+        "access": "public",
+        "provenance": true
+    },
+    "scripts": {
+        "generate": "openapi-typescript ../../spec/openapi.json -o src/generated/schema.ts",
+        "typecheck": "tsc -p tsconfig.json --noEmit",
+        "build": "tsc -p tsconfig.build.json",
+        "test": "vitest run"
+    },
+    "dependencies": {
+        "openapi-fetch": "^0.17.0"
+    },
+    "devDependencies": {
+        "openapi-typescript": "^7.13.0"
+    }
+}

@@ -1,0 +1,24 @@
+{
+    "name": "egos-cli-workspace",
+    "private": true,
+    "type": "module",
+    "description": "The EGOS SDK (@egos/sdk) and CLI (@egos/cli), built from the EGOS public API's OpenAPI spec.",
+    "license": "MIT",
+    "packageManager": "pnpm@10.33.2",
+    "engines": {
+        "node": ">=20"
+    },
+    "scripts": {
+        "generate": "pnpm -r run generate",
+        "check:generated": "pnpm run generate && git diff --exit-code -- packages",
+        "typecheck": "pnpm -r run typecheck",
+        "build": "pnpm -r run build",
+        "test": "pnpm -r run test",
+        "spec:fetch": "node scripts/fetch-spec.mjs"
+    },
+    "devDependencies": {
+        "@types/node": "^20.19.43",
+        "typescript": "~5.9.3",
+        "vitest": "^4.1.12"
+    }
+}
