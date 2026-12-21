@@ -21,6 +21,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/changes/{changeId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Where a change you proposed stands */
+        get: operations["changes.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/changes/{changeId}/apply": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Apply a proposed change */
+        post: operations["changes.apply"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/changes/{changeId}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Approve a code change you proposed (interactive sign-in only) */
+        post: operations["changes.approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/changes/{changeId}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Undo an applied change */
+        post: operations["changes.undo"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/devices": {
         parameters: {
             query?: never;
@@ -55,6 +123,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/devices/{id}/name": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Rename a device */
+        put: operations["devices.rename"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/docs/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search the EGOS docs */
+        get: operations["docs.search"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/fetch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The full text of a search result */
+        get: operations["connector.fetch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/games": {
         parameters: {
             query?: never;
@@ -65,7 +184,8 @@ export interface paths {
         /** The organization's games, newest first */
         get: operations["games.list"];
         put?: never;
-        post?: never;
+        /** Create a game */
+        post: operations["games.create"];
         delete?: never;
         options?: never;
         head?: never;
@@ -81,6 +201,74 @@ export interface paths {
         };
         /** One game: settings, scenes and counts */
         get: operations["games.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Room analytics: completion, times, hints, where players get stuck */
+        get: operations["analytics.game"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Propose a change to a game */
+        post: operations["changes.propose"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/components/{componentId}/device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Map a game component to a device */
+        put: operations["devices.map"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/diagnose": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Why a block or a game's flow doesn't work */
+        get: operations["game.diagnose"];
         put?: never;
         post?: never;
         delete?: never;
@@ -106,6 +294,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/games/{gameId}/flow/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Check a game's saved flow, as the Studio's Check tab does */
+        get: operations["flows.check"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/flow/trace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every path from a trigger to a block */
+        get: operations["flows.trace"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/hints": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A game's hints with their text */
+        get: operations["hints.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/games/{gameId}/media": {
         parameters: {
             query?: never;
@@ -123,6 +362,196 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/games/{gameId}/panels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A game's panel screens */
+        get: operations["panels.list"];
+        put?: never;
+        /** Create a panel screen */
+        post: operations["panels.create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/panels/{panelId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One panel screen */
+        get: operations["panels.get"];
+        /** Replace a panel screen */
+        put: operations["panels.update"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/panels/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Draft a panel screen with the panel Copilot */
+        post: operations["panels.draft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/panels/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Check a panel screen without saving it */
+        post: operations["panels.validate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/puzzles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A game's puzzles */
+        get: operations["puzzles.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start a sandbox test run of a game */
+        post: operations["runs.start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/scenes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A game's scenes in order */
+        get: operations["scenes.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/snapshots": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A game's snapshots, newest first */
+        get: operations["snapshots.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/snapshots/{snapshotId}/restore": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Restore a game to a snapshot */
+        post: operations["snapshots.restore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/tests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The saved tests of a game */
+        get: operations["tests.list"];
+        put?: never;
+        /** Save a test of a game */
+        post: operations["tests.save"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/tests/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run every saved test of a game */
+        post: operations["tests.runAll"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/games/{gameId}/usages": {
         parameters: {
             query?: never;
@@ -132,6 +561,23 @@ export interface paths {
         };
         /** Where a component, variable, media file or puzzle is used */
         get: operations["usages.find"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/games/{gameId}/variables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A game's variables */
+        get: operations["variables.list"];
         put?: never;
         post?: never;
         delete?: never;
@@ -157,6 +603,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/reference/blocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The logic blocks and what each does */
+        get: operations["reference.blocks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/reference/component-types": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Component types: events, commands, states, configuration */
+        get: operations["reference.componentTypes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/revenue/summary": {
         parameters: {
             query?: never;
@@ -166,6 +646,125 @@ export interface paths {
         };
         /** Revenue totals for a period, by currency */
         get: operations["revenue.summary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The test runs still going */
+        get: operations["runs.list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A test run and its expectations */
+        get: operations["runs.get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/advance": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Let time pass in a test run */
+        post: operations["runs.advance"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/input": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Do one thing in a test run */
+        post: operations["runs.input"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/stop": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** End a test run */
+        post: operations["runs.stop"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/runs/{runId}/trace": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A page of a test run's trace or outputs */
+        get: operations["runs.trace"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search games, flows, scenes, puzzles and docs */
+        get: operations["connector.search"];
         put?: never;
         post?: never;
         delete?: never;
@@ -219,7 +818,7 @@ export interface components {
             title: string;
             status: number;
             /** @enum {string} */
-            code: "unauthenticated" | "insufficient_scope" | "forbidden" | "not_in_plan" | "not_found" | "method_not_allowed" | "invalid_input" | "conflict" | "idempotency_key_reused" | "payload_too_large" | "unsupported_media_type" | "rate_limited" | "internal_error" | "unavailable";
+            code: "unauthenticated" | "insufficient_scope" | "forbidden" | "not_in_plan" | "not_found" | "method_not_allowed" | "invalid_input" | "conflict" | "idempotency_key_reused" | "review_required" | "payload_too_large" | "unsupported_media_type" | "rate_limited" | "internal_error" | "unavailable";
             /** @description With rate_limited and unavailable. */
             retryAfterSec?: number;
             /** @description With insufficient_scope: the scope the token needs. */
@@ -341,7 +940,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -350,8 +949,424 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
+        };
+    };
+    "changes.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                changeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        changeId: string;
+                        gameId: string;
+                        /** @enum {string} */
+                        status: "proposed" | "applying" | "applied" | "failed" | "undoing" | "undone";
+                        ops: string[];
+                        snapshotId: string | null;
+                        expiresAt: string;
+                        createdAt: string;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "changes.apply": {
+        parameters: {
+            query?: {
+                /** @description true: check everything and report what would happen, without changing anything. */
+                dryRun?: boolean;
+            };
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                changeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        changeId: string;
+                        gameId: string;
+                        /** @constant */
+                        status: "applied";
+                        /** @description The snapshot of the game before the change: what changes_undo restores. */
+                        snapshotId: string;
+                        steps: {
+                            index: number;
+                            op: string;
+                            /** @description A create step: the new record's id. */
+                            id: string | null;
+                            /** @description A create step: the $ref it gave its record. */
+                            ref?: string;
+                            /**
+                             * @description dryRun only: dryRun, checked as the Studio would save it; shape, it uses a record an earlier step creates, so it is fully checked only when applied.
+                             * @enum {string}
+                             */
+                            checked?: "dryRun" | "shape";
+                        }[];
+                        findings: {
+                            /** @description Blocks whose data the game engine could not read. The save still happens. */
+                            warnings: unknown[];
+                            /** @description Blocks still at their palette default. */
+                            unconfigured: unknown[];
+                            /** @description Flows that may hold the game without ever finishing. */
+                            flowWarnings: unknown[];
+                            /** @description Script, API Request, Webhook and End Game blocks sent with other data: their stored data is kept. */
+                            codeNodesKept: string[];
+                            /** @description flow.edit: what the draft check warns about (errors refuse the step). */
+                            editWarnings: {
+                                step: number;
+                                code: string;
+                                message: string;
+                                nodeRef?: string;
+                            }[];
+                        };
+                        dryRun?: boolean;
+                        /** @description dryRun only: indexes of the steps only shape-checked. */
+                        shapeChecked?: number[];
+                        /** @description dryRun only: said when some steps were only shape-checked. */
+                        note?: string;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "changes.approve": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                changeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The reviewDigest the person was shown and agreed to. */
+                    reviewDigest: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        changeId: string;
+                        gameId: string;
+                        reviewDigest: string;
+                        /** @description Apply before this time (15 minutes), or approve again. */
+                        approvedUntil: string;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "changes.undo": {
+        parameters: {
+            query?: {
+                /** @description true: check everything and report what would happen, without changing anything. */
+                dryRun?: boolean;
+            };
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                changeId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        changeId: string;
+                        gameId: string;
+                        /** @constant */
+                        status: "undone";
+                        /** @description The snapshot restored. */
+                        snapshotId: string;
+                        /** @description The game as the change left it, saved before the restore. */
+                        backupSnapshotId: string | null;
+                        dryRun?: boolean;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -452,17 +1467,8 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -562,7 +1568,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -571,8 +1577,285 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
+        };
+    };
+    "devices.rename": {
+        parameters: {
+            query?: {
+                /** @description true: check everything and report what would happen, without changing anything. */
+                dryRun?: boolean;
+            };
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The name to show, one line of at most 80 characters; null or empty clears it, so the hardware's own name shows. */
+                    name: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        deviceId: string;
+                        /** @description The name shown: the given name, or the hardware's own when none is given. */
+                        name: string;
+                        /** @description The given name stored; empty means none. */
+                        givenName: string;
+                        dryRun: boolean;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "docs.search": {
+        parameters: {
+            query: {
+                query: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description The docs version searched. */
+                        version: string;
+                        results: {
+                            path: string;
+                            title: string;
+                            description: string;
+                            snippet: string;
+                            url: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "connector.fetch": {
+        parameters: {
+            query: {
+                id: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        title: string;
+                        text: string;
+                        url: string;
+                        metadata: {
+                            [key: string]: string | number | boolean | null;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -614,6 +1897,11 @@ export interface operations {
                             description: string;
                             tags: string[];
                             published: boolean;
+                            /**
+                             * @description bookableRoom: a room that only takes bookings and can't be edited or run as a game.
+                             * @enum {string}
+                             */
+                            kind: "game" | "bookableRoom";
                             difficulty: string | null;
                             created: string | null;
                             modified: string | null;
@@ -667,7 +1955,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -676,8 +1964,137 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
+        };
+    };
+    "games.create": {
+        parameters: {
+            query?: {
+                /** @description true: check everything and report what would happen, without changing anything. */
+                dryRun?: boolean;
+            };
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description description: a skeleton, the game and its named scenes, with no logic yet. template: a copy of one of the organization's games (fromGameId). sample: a generated sample game with its logic.
+                     * @enum {string}
+                     */
+                    source: "description" | "template" | "sample";
+                    /** @description The game's name. Needed for description; a copy defaults to "<name> (Copy)", a sample to its own. */
+                    name?: string;
+                    /** @description template: the id of the organization's game to copy. */
+                    fromGameId?: string;
+                    /**
+                     * @description sample: the theme. Default: one at random.
+                     * @enum {string}
+                     */
+                    theme?: "mystery" | "scifi" | "historical";
+                    /** @description description: what the game is about, as the Studio's description field. */
+                    description?: string;
+                    /**
+                     * @description description or sample. Default NORMAL for description, at random for a sample.
+                     * @enum {string}
+                     */
+                    difficulty?: "EASY" | "NORMAL" | "HARD" | "EXPERT" | "MASTER";
+                    /**
+                     * @description description: the default language, one the Studio offers (en, de, fr, ...). Default en.
+                     * @enum {string}
+                     */
+                    language?: "en" | "es" | "fr" | "de" | "it" | "pt" | "nl" | "pl" | "ru" | "sv" | "no" | "da" | "fi" | "cs" | "hu" | "ro" | "bg" | "hr" | "sk" | "sl" | "et" | "lv" | "lt" | "el" | "tr" | "zh" | "zh-TW" | "ja" | "ko" | "hi" | "ar" | "th" | "vi" | "id" | "ms" | "tl" | "bn" | "ur" | "fa" | "he" | "sw" | "am" | "yo" | "ig" | "ha" | "zu" | "af" | "pt-BR" | "es-MX" | "es-AR" | "fr-CA" | "qu";
+                    minPlayers?: number;
+                    maxPlayers?: number;
+                    /** @description description: the scenes, in order (at most 20). */
+                    scenes?: {
+                        name: string;
+                        description?: string;
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Null on a dry run. */
+                        gameId: string | null;
+                        name: string;
+                        source: string;
+                        scenes: {
+                            /** @description Null on a dry run. */
+                            id: string | null;
+                            name: string;
+                            order: number;
+                        }[];
+                        /** @description What a copy or a sample left out or changed. */
+                        warnings: string[];
+                        dryRun: boolean;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -716,6 +2133,11 @@ export interface operations {
                         description: string;
                         tags: string[];
                         published: boolean;
+                        /**
+                         * @description bookableRoom: a room that only takes bookings and can't be edited or run as a game.
+                         * @enum {string}
+                         */
+                        kind: "game" | "bookableRoom";
                         difficulty: string | null;
                         created: string | null;
                         modified: string | null;
@@ -784,7 +2206,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -793,8 +2215,864 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
+        };
+    };
+    "analytics.game": {
+        parameters: {
+            query?: {
+                from?: string;
+                to?: string;
+            };
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        gameId: string;
+                        gameName: string;
+                        from: string;
+                        to: string;
+                        timeZone: string;
+                        totals: {
+                            runs: number;
+                            completed: number;
+                            failed: number;
+                            aborted: number;
+                            /** @description 0 to 1. */
+                            completionRate: number | null;
+                            /** @description Milliseconds. */
+                            avgDurationMs: number | null;
+                            /** @description Milliseconds. */
+                            medianDurationMs: number | null;
+                            /** @description Milliseconds. */
+                            bestDurationMs: number | null;
+                            avgHints: number | null;
+                            /** @description 0 to 1. */
+                            hintFreeRate: number | null;
+                            avgPlayers: number | null;
+                        };
+                        puzzles: {
+                            id: string;
+                            name: string;
+                            expectedMinutes: number;
+                            reached: number;
+                            /** @description 0 to 1. */
+                            solvedRate: number | null;
+                            /** @description Milliseconds. */
+                            medianActiveMs: number | null;
+                            /** @description Milliseconds. */
+                            avgActiveMs: number | null;
+                            /** @description Of the runs that reached it, how often it took longer than expected: where players get stuck. */
+                            overExpectedRate: number | null;
+                            avgHints: number | null;
+                        }[];
+                        weekly: {
+                            weekStart: string;
+                            runs: number;
+                            /** @description 0 to 1. */
+                            completionRate: number | null;
+                            /** @description Milliseconds. */
+                            medianDurationMs: number | null;
+                            avgHints: number | null;
+                        }[];
+                        /** @description More runs matched than are counted; the oldest were left out. */
+                        capped: boolean;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "changes.propose": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The writes, in order (at most 20). */
+                    steps: ({
+                        /** @constant */
+                        op: "flow.save";
+                        /** @description Every panel of the flow, whole: the flow is saved as given. */
+                        panels: {
+                            [key: string]: unknown;
+                        }[];
+                        /** @description The flow version these panels were read at (flows_get), null for a game with no saved flow. A save since then is a conflict. */
+                        version: string | null;
+                        /** @description Needed when the save removes more than 10 blocks (a panel emptied or left out counts its blocks): the panel's name, or the game's name when they are on several panels. */
+                        confirm?: string;
+                    } | {
+                        /** @constant */
+                        op: "flow.edit";
+                        /** @description The panel to change. */
+                        panelId: string;
+                        /** @description The flow version the panel was read at (flows_get), null for a game with no saved flow. */
+                        version: string | null;
+                        draft: {
+                            /** @description One line: what the edit does. */
+                            summary?: string;
+                            /** @description New blocks in the draft language: { ref: "d1", type, data }, records named by their handles (c1, v2, s1, ...) from flows_get, or by a $ref. */
+                            nodes?: {
+                                [key: string]: unknown;
+                            }[];
+                            /** @description New edges: { from, fromHandle, to, toHandle }; from and to are draft refs or ids of nodes on the panel. */
+                            edges?: {
+                                [key: string]: unknown;
+                            }[];
+                            /** @description Blocks on the panel changed: { nodeId, data?, position? }; data in the draft language of the block's type, replacing the fields it names. */
+                            modify?: {
+                                [key: string]: unknown;
+                            }[];
+                            /** @description Ids of blocks and edges on the panel to remove. A removed block takes its edges. */
+                            remove?: {
+                                nodes?: string[];
+                                edges?: string[];
+                            };
+                        };
+                        /** @description The panel's name, typed out: needed when the edit removes more than 10 blocks. */
+                        confirm?: string;
+                    } | {
+                        /** @constant */
+                        op: "scene.create";
+                        /** @description A name for the record this step creates ($ then letters, digits, - or _). Later steps may use it where an id of this kind goes. */
+                        ref?: string;
+                        /** @description Scene fields, as the Studio's scene form saves them. */
+                        data: {
+                            name?: string;
+                            description?: string;
+                            order?: number;
+                            availableComponents?: string[];
+                            hints?: string[];
+                            scoring?: unknown;
+                            /** @enum {string} */
+                            status?: "INACTIVE" | "ACTIVE" | "COMPLETED";
+                            completion?: unknown;
+                        };
+                    } | {
+                        /** @constant */
+                        op: "scene.update";
+                        /** @description The scene id. */
+                        sceneId: string;
+                        /** @description Scene fields, as the Studio's scene form saves them. */
+                        data: {
+                            name?: string;
+                            description?: string;
+                            order?: number;
+                            availableComponents?: string[];
+                            hints?: string[];
+                            scoring?: unknown;
+                            /** @enum {string} */
+                            status?: "INACTIVE" | "ACTIVE" | "COMPLETED";
+                            completion?: unknown;
+                        };
+                    } | {
+                        /** @constant */
+                        op: "scene.delete";
+                        /** @description The scene id. */
+                        sceneId: string;
+                        /** @description The scene's name, typed out. The step is refused unless it matches. */
+                        confirm: string;
+                    } | {
+                        /** @constant */
+                        op: "puzzle.create";
+                        /** @description A name for the record this step creates ($ then letters, digits, - or _). Later steps may use it where an id of this kind goes. */
+                        ref?: string;
+                        /** @description Puzzle fields, as the Studio's puzzle editor saves them. */
+                        data: {
+                            name?: string;
+                            description?: string;
+                            type?: string;
+                            /** @description The scene id, or the $ref an earlier create step in this change gave its scene. */
+                            sceneId?: string;
+                            order?: number;
+                            prerequisites?: string[];
+                            solveCondition?: unknown;
+                            allowEarlySolve?: boolean;
+                            expectedSolveMinutes?: number | null;
+                            hintTriggers?: unknown[];
+                        };
+                    } | {
+                        /** @constant */
+                        op: "puzzle.update";
+                        /** @description The puzzle id. */
+                        puzzleId: string;
+                        /** @description Puzzle fields, as the Studio's puzzle editor saves them. */
+                        data: {
+                            name?: string;
+                            description?: string;
+                            type?: string;
+                            /** @description The scene id, or the $ref an earlier create step in this change gave its scene. */
+                            sceneId?: string;
+                            order?: number;
+                            prerequisites?: string[];
+                            solveCondition?: unknown;
+                            allowEarlySolve?: boolean;
+                            expectedSolveMinutes?: number | null;
+                            hintTriggers?: unknown[];
+                        };
+                    } | {
+                        /** @constant */
+                        op: "puzzle.delete";
+                        /** @description The puzzle id. */
+                        puzzleId: string;
+                        /** @description The puzzle's name, typed out. The step is refused unless it matches. */
+                        confirm: string;
+                    } | {
+                        /** @constant */
+                        op: "component.create";
+                        /** @description A name for the record this step creates ($ then letters, digits, - or _). Later steps may use it where an id of this kind goes. */
+                        ref?: string;
+                        /** @description Component fields. The device mapping is not a change step. */
+                        data: {
+                            name?: string;
+                            type?: string;
+                            /** @enum {string} */
+                            direction?: "input" | "output";
+                            description?: string;
+                            configuration?: {
+                                [key: string]: unknown;
+                            };
+                            syncDeviceState?: boolean;
+                        };
+                    } | {
+                        /** @constant */
+                        op: "component.update";
+                        /** @description The component id. */
+                        componentId: string;
+                        /** @description Component fields. The device mapping is not a change step. */
+                        data: {
+                            name?: string;
+                            type?: string;
+                            /** @enum {string} */
+                            direction?: "input" | "output";
+                            description?: string;
+                            configuration?: {
+                                [key: string]: unknown;
+                            };
+                            syncDeviceState?: boolean;
+                        };
+                    } | {
+                        /** @constant */
+                        op: "component.delete";
+                        /** @description The component id. */
+                        componentId: string;
+                    } | {
+                        /** @constant */
+                        op: "hint.create";
+                        /** @description A name for the record this step creates ($ then letters, digits, - or _). Later steps may use it where an id of this kind goes. */
+                        ref?: string;
+                        /** @description Hint fields, as the Studio's hint editor saves them. */
+                        data: {
+                            title?: string;
+                            /** @description The hint text, one { language, text } per language. */
+                            content?: {
+                                language: string;
+                                text: string;
+                            }[];
+                            /** @description Media per language: { language, audio?, video?, image? }, media file ids of this org. */
+                            media?: {
+                                language: string;
+                                audio?: string | "" | null;
+                                video?: string | "" | null;
+                                image?: string | "" | null;
+                            }[];
+                            priority?: number;
+                            unlockConditions?: unknown;
+                            cooldown?: number;
+                            cost?: number;
+                            /** @description The scene id, or the $ref an earlier create step in this change gave its scene. */
+                            sceneId?: string;
+                            /** @description The puzzle the hint belongs to; null takes it off its puzzle. Its type follows: puzzle, else scene, else game. */
+                            puzzleId?: string | null;
+                        };
+                    } | {
+                        /** @constant */
+                        op: "hint.update";
+                        /** @description The hint id. */
+                        hintId: string;
+                        /** @description Hint fields, as the Studio's hint editor saves them. */
+                        data: {
+                            title?: string;
+                            /** @description The hint text, one { language, text } per language. */
+                            content?: {
+                                language: string;
+                                text: string;
+                            }[];
+                            /** @description Media per language: { language, audio?, video?, image? }, media file ids of this org. */
+                            media?: {
+                                language: string;
+                                audio?: string | "" | null;
+                                video?: string | "" | null;
+                                image?: string | "" | null;
+                            }[];
+                            priority?: number;
+                            unlockConditions?: unknown;
+                            cooldown?: number;
+                            cost?: number;
+                            /** @description The scene id, or the $ref an earlier create step in this change gave its scene. */
+                            sceneId?: string;
+                            /** @description The puzzle the hint belongs to; null takes it off its puzzle. Its type follows: puzzle, else scene, else game. */
+                            puzzleId?: string | null;
+                        };
+                    } | {
+                        /** @constant */
+                        op: "hint.delete";
+                        /** @description The hint id. */
+                        hintId: string;
+                    } | {
+                        /** @constant */
+                        op: "game.update";
+                        /** @description Game fields. Publishing is not an API write. */
+                        data: {
+                            name?: string;
+                            description?: string;
+                            version?: string;
+                            tags?: string[];
+                            defaultLanguage?: string;
+                            supportedLanguages?: string[];
+                            settings?: {
+                                [key: string]: unknown;
+                            };
+                        };
+                    })[];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        changeId: string;
+                        gameId: string;
+                        /** @constant */
+                        status: "proposed";
+                        /** @description Apply before this time (15 minutes), or propose again. */
+                        expiresAt: string;
+                        steps: {
+                            index: number;
+                            op: string;
+                            /** @enum {string} */
+                            action: "create" | "update" | "delete" | "save" | "edit";
+                            /**
+                             * @description dryRun: checked as the Studio would save it. shape: it uses a record an earlier step creates, so only its shape was checked; it is dry-run at apply.
+                             * @enum {string}
+                             */
+                            checked: "dryRun" | "shape";
+                            /** @description The $refs of earlier create steps this step uses. */
+                            dependsOn?: string[];
+                            /** @description create: the $ref the step gives its record. */
+                            ref?: string;
+                            /** @description create: the record as it would be stored (its id is given on apply); update: as it would be; delete: as it is. */
+                            document?: {
+                                [key: string]: unknown;
+                            };
+                            /** @description delete: what else it changes, as counts. */
+                            effects?: {
+                                [key: string]: number;
+                            };
+                            /** @constant */
+                            warningsComputed?: false;
+                            flow?: {
+                                panels: number;
+                                nodes: number;
+                                edges: number;
+                            };
+                            /** @description flow.edit: what the edit does to its panel. */
+                            edit?: {
+                                panelId: string;
+                                added: number;
+                                modified: number;
+                                removedNodes: number;
+                                removedEdges: number;
+                                edgesAdded: number;
+                            };
+                        }[];
+                        findings: {
+                            /** @description Blocks whose data the game engine could not read. The save still happens. */
+                            warnings: unknown[];
+                            /** @description Blocks still at their palette default. */
+                            unconfigured: unknown[];
+                            /** @description Flows that may hold the game without ever finishing. */
+                            flowWarnings: unknown[];
+                            /** @description Script, API Request, Webhook and End Game blocks sent with other data: their stored data is kept. */
+                            codeNodesKept: string[];
+                            /** @description flow.edit: what the draft check warns about (errors refuse the step). */
+                            editWarnings: {
+                                step: number;
+                                code: string;
+                                message: string;
+                                nodeRef?: string;
+                            }[];
+                        };
+                        /** @description Indexes of the steps only shape-checked (checked: shape). */
+                        shapeChecked: number[];
+                        /** @description Said when some steps were only shape-checked: tell the person before applying. */
+                        note?: string;
+                        /** @description Script, API Request, Webhook and End Game blocks the change adds or changes. Header and secret values show only as «set» or «changed». */
+                        reviewItems?: {
+                            reviewId: string;
+                            step: number;
+                            op: string;
+                            panelId: string;
+                            panelName: string;
+                            nodeId: string;
+                            type: string;
+                            /** @enum {string} */
+                            action: "add" | "change";
+                            summary: {
+                                [key: string]: unknown;
+                            };
+                        }[];
+                        /** @description A hash of reviewItems: the approval is for exactly these. */
+                        reviewDigest?: string;
+                        /** @description With reviewItems: the Studio page where the person who proposed the change reviews and approves it. Apply only after they have. */
+                        reviewUrl?: string;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "devices.map": {
+        parameters: {
+            query?: {
+                /** @description true: check everything and report what would happen, without changing anything. */
+                dryRun?: boolean;
+            };
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                gameId: string;
+                componentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The device record id from devices.list, or null to unmap the component. */
+                    deviceId: string | null;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        gameId: string;
+                        componentId: string;
+                        componentName: string;
+                        componentType: string;
+                        /** @description The device record id now used, or null when the component has none. */
+                        deviceId: string | null;
+                        deviceName: string | null;
+                        deviceType: string | null;
+                        warnings: string[];
+                        dryRun: boolean;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "game.diagnose": {
+        parameters: {
+            query?: {
+                node?: string;
+            };
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        gameId: string;
+                        /** @description What is most likely wrong, most important first. */
+                        summary: string[];
+                        check: {
+                            ok: boolean;
+                            structure: string[];
+                            errorCount: number;
+                            warningCount: number;
+                            holdCount: number;
+                            /** @description Errors first, at most 20. */
+                            findings: {
+                                panelId: string;
+                                panelName: string;
+                                node: string | null;
+                                nodeId: string;
+                                label: string;
+                                /** @description The engine's finding code (MISSING_COMPONENT, UNREACHABLE_NODE, ...) or the Studio's. */
+                                code: string;
+                                /** @enum {string} */
+                                severity: "error" | "warning";
+                                title: string;
+                                detail: string;
+                                /** @description The command, operator or block type named, or a record's handle. */
+                                ref?: string;
+                                /** @description The component's handle, for UNKNOWN_COMMAND. */
+                                component?: string;
+                            }[];
+                        };
+                        block: {
+                            node: {
+                                node: string;
+                                nodeId: string;
+                                panelId: string;
+                                type: string;
+                                label: string | null;
+                            };
+                            findings: {
+                                panelId: string;
+                                panelName: string;
+                                node: string | null;
+                                nodeId: string;
+                                label: string;
+                                /** @description The engine's finding code (MISSING_COMPONENT, UNREACHABLE_NODE, ...) or the Studio's. */
+                                code: string;
+                                /** @enum {string} */
+                                severity: "error" | "warning";
+                                title: string;
+                                detail: string;
+                                /** @description The command, operator or block type named, or a record's handle. */
+                                ref?: string;
+                                /** @description The component's handle, for UNKNOWN_COMMAND. */
+                                component?: string;
+                            }[];
+                            trace: {
+                                isTrigger: boolean;
+                                /** @description A trigger, or reached from one. */
+                                reachable: boolean;
+                                /** @description Up to 10 paths from a trigger, through routine calls. */
+                                paths: {
+                                    /** @description Trigger first, the block before the traced one last. */
+                                    steps: {
+                                        node: string;
+                                        type: string;
+                                        label: string | null;
+                                        /** @description The output the path leaves this block by (call for a routine call). */
+                                        handle: string;
+                                    }[];
+                                    /** @description Fixed timer durations and output-step delays along the path. A timer set by an expression adds nothing. */
+                                    delayMs: number;
+                                    /** @constant */
+                                    truncated?: true;
+                                }[];
+                                /** @description Timers holding back a trigger these paths start from. */
+                                holds: {
+                                    /** @description The block's handle, as flows.get names it (n1, n2, ...). */
+                                    node: string | null;
+                                    nodeId: string;
+                                    panelId: string;
+                                    type: string;
+                                    label: string | null;
+                                    /**
+                                     * @description The check stopped at its work cap: there may be more.
+                                     * @constant
+                                     */
+                                    incomplete?: true;
+                                    /** @description Waiting triggers this timer holds back. */
+                                    triggers: {
+                                        /** @description The block's handle, as flows.get names it (n1, n2, ...). */
+                                        node: string | null;
+                                        nodeId: string;
+                                        panelId: string;
+                                        type: string;
+                                        label: string | null;
+                                    }[];
+                                    moreTriggers: number;
+                                    message: string;
+                                }[];
+                            };
+                            /** @description The component the block uses, and where else it is used. */
+                            component: {
+                                handle: string;
+                                name: string;
+                                type: string | null;
+                                usages: {
+                                    /** @description Every place found, even past the listed ones. */
+                                    count: number;
+                                    /** @description Up to 25 places. */
+                                    usages: {
+                                        /** @enum {string} */
+                                        where: "flow" | "scene" | "puzzle" | "hint" | "panel" | "cover";
+                                        name: string;
+                                        node?: string;
+                                    }[];
+                                };
+                            } | null;
+                        } | null;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -847,6 +3125,12 @@ export interface operations {
                             kind: "component" | "variable" | "scene" | "hint" | "puzzle" | "dmxScene" | "dmxSequence";
                             name: string;
                         }[];
+                        /** @description The game's routines (Create Routine blocks, every panel) by handle: a flow.edit's Call Routine names one by its ref. */
+                        routines: {
+                            ref: string;
+                            nodeId: string;
+                            name: string;
+                        }[];
                         /** @description With format=text: the game's records, then one line per node and edge. */
                         text?: string;
                         /** @description With format=raw: each panel's nodes (redacted data) and edges. */
@@ -859,6 +3143,8 @@ export interface operations {
                                 data: unknown;
                             }[];
                             edges: {
+                                /** @description The edge id, for a flow.edit's remove.edges. */
+                                id: string;
                                 source: string;
                                 target: string;
                                 sourceHandle: string | null;
@@ -913,7 +3199,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -922,8 +3208,402 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
+        };
+    };
+    "flows.check": {
+        parameters: {
+            query?: {
+                panelId?: string;
+            };
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        gameId: string;
+                        version: string | null;
+                        /** @description No errors and nothing wrong with the panels. Warnings and holds don't count. */
+                        ok: boolean;
+                        /** @description Why the Studio would refuse to save the panels as they are. */
+                        structure: string[];
+                        findings: {
+                            panelId: string;
+                            panelName: string;
+                            node: string | null;
+                            nodeId: string;
+                            label: string;
+                            /** @description The engine's finding code (MISSING_COMPONENT, UNREACHABLE_NODE, ...) or the Studio's. */
+                            code: string;
+                            /** @enum {string} */
+                            severity: "error" | "warning";
+                            title: string;
+                            detail: string;
+                            /** @description The command, operator or block type named, or a record's handle. */
+                            ref?: string;
+                            /** @description The component's handle, for UNKNOWN_COMMAND. */
+                            component?: string;
+                        }[];
+                        errorCount: number;
+                        warningCount: number;
+                        blockData: {
+                            /** @description Blocks whose settings the engine won't read. */
+                            warnings: {
+                                /** @description The block's handle, as flows.get names it (n1, n2, ...). */
+                                node: string | null;
+                                nodeId: string;
+                                panelId: string;
+                                type: string;
+                                label: string | null;
+                                issues: {
+                                    field: string;
+                                    message: string;
+                                }[];
+                            }[];
+                            /** @description Blocks still at their palette default. */
+                            unconfigured: {
+                                /** @description The block's handle, as flows.get names it (n1, n2, ...). */
+                                node: string | null;
+                                nodeId: string;
+                                panelId: string;
+                                type: string;
+                                label: string | null;
+                            }[];
+                            warningCount: number;
+                            unconfiguredCount: number;
+                        };
+                        /** @description Timers that never stop on their own, holding back triggers that wait. */
+                        holds: {
+                            /** @description The block's handle, as flows.get names it (n1, n2, ...). */
+                            node: string | null;
+                            nodeId: string;
+                            panelId: string;
+                            type: string;
+                            label: string | null;
+                            /**
+                             * @description The check stopped at its work cap: there may be more.
+                             * @constant
+                             */
+                            incomplete?: true;
+                            /** @description Waiting triggers this timer holds back. */
+                            triggers: {
+                                /** @description The block's handle, as flows.get names it (n1, n2, ...). */
+                                node: string | null;
+                                nodeId: string;
+                                panelId: string;
+                                type: string;
+                                label: string | null;
+                            }[];
+                            moreTriggers: number;
+                            message: string;
+                        }[];
+                        holdCount: number;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "flows.trace": {
+        parameters: {
+            query: {
+                node: string;
+                panelId?: string;
+            };
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        gameId: string;
+                        node: {
+                            node: string;
+                            nodeId: string;
+                            panelId: string;
+                            type: string;
+                            label: string | null;
+                        };
+                        isTrigger: boolean;
+                        /** @description A trigger, or reached from one. */
+                        reachable: boolean;
+                        /** @description Up to 10 paths from a trigger, through routine calls. */
+                        paths: {
+                            /** @description Trigger first, the block before the traced one last. */
+                            steps: {
+                                node: string;
+                                type: string;
+                                label: string | null;
+                                /** @description The output the path leaves this block by (call for a routine call). */
+                                handle: string;
+                            }[];
+                            /** @description Fixed timer durations and output-step delays along the path. A timer set by an expression adds nothing. */
+                            delayMs: number;
+                            /** @constant */
+                            truncated?: true;
+                        }[];
+                        /** @description Timers holding back a trigger these paths start from. */
+                        holds: {
+                            /** @description The block's handle, as flows.get names it (n1, n2, ...). */
+                            node: string | null;
+                            nodeId: string;
+                            panelId: string;
+                            type: string;
+                            label: string | null;
+                            /**
+                             * @description The check stopped at its work cap: there may be more.
+                             * @constant
+                             */
+                            incomplete?: true;
+                            /** @description Waiting triggers this timer holds back. */
+                            triggers: {
+                                /** @description The block's handle, as flows.get names it (n1, n2, ...). */
+                                node: string | null;
+                                nodeId: string;
+                                panelId: string;
+                                type: string;
+                                label: string | null;
+                            }[];
+                            moreTriggers: number;
+                            message: string;
+                        }[];
+                        why: string[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "hints.list": {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: number;
+                puzzleId?: string;
+                sceneId?: string;
+            };
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            id: string;
+                            title: string;
+                            type: string;
+                            sceneId: string | null;
+                            puzzleId: string | null;
+                            priority: number;
+                            texts: {
+                                language: string;
+                                text: string;
+                            }[];
+                            /** @description Images, audio or video attached; the files themselves are not returned. */
+                            mediaCount: number;
+                        }[];
+                        nextCursor: string | null;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1025,7 +3705,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -1034,8 +3714,1706 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
+        };
+    };
+    "panels.list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        panels: {
+                            id: string;
+                            name: string;
+                            theme: string;
+                            size: {
+                                /** @enum {string} */
+                                preset: "phone-portrait" | "tablet-landscape" | "tv-16x9" | "custom";
+                                width: number;
+                                height: number;
+                            };
+                            controlCount: number;
+                            /** @description The panel revision. Each save moves it on by one; panels.update must name the revision it was made from. */
+                            revision: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "panels.create": {
+        parameters: {
+            query?: {
+                /** @description true: check everything and report what would happen, without changing anything. */
+                dryRun?: boolean;
+            };
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The panel definition (schemaVersion, name, size, background, theme, layout, controls). The game id comes from the path. */
+                    panel: {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A panel definition: size, theme, layout boxes on the 12-column grid, and controls. */
+                        panel: {
+                            schemaVersion: number;
+                            id: string;
+                            gameId: string;
+                            name: string;
+                            size: {
+                                /** @enum {string} */
+                                preset: "phone-portrait" | "tablet-landscape" | "tv-16x9" | "custom";
+                                width: number;
+                                height: number;
+                            };
+                            background: {
+                                [key: string]: unknown;
+                            };
+                            theme: string;
+                            layout: {
+                                [key: string]: unknown;
+                            }[];
+                            controls: {
+                                [key: string]: unknown;
+                            }[];
+                        } & {
+                            [key: string]: unknown;
+                        };
+                        /** @description The panel revision. Each save moves it on by one; panels.update must name the revision it was made from. */
+                        revision: number;
+                        /** @description Bindings or inputs naming variables or puzzles the game doesn't have. The save still happens. */
+                        warnings: {
+                            path: string;
+                            message: string;
+                        }[];
+                        dryRun: boolean;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "panels.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                gameId: string;
+                panelId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A panel definition: size, theme, layout boxes on the 12-column grid, and controls. */
+                        panel: {
+                            schemaVersion: number;
+                            id: string;
+                            gameId: string;
+                            name: string;
+                            size: {
+                                /** @enum {string} */
+                                preset: "phone-portrait" | "tablet-landscape" | "tv-16x9" | "custom";
+                                width: number;
+                                height: number;
+                            };
+                            background: {
+                                [key: string]: unknown;
+                            };
+                            theme: string;
+                            layout: {
+                                [key: string]: unknown;
+                            }[];
+                            controls: {
+                                [key: string]: unknown;
+                            }[];
+                        } & {
+                            [key: string]: unknown;
+                        };
+                        /** @description The panel revision. Each save moves it on by one; panels.update must name the revision it was made from. */
+                        revision: number;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "panels.update": {
+        parameters: {
+            query?: {
+                /** @description true: check everything and report what would happen, without changing anything. */
+                dryRun?: boolean;
+            };
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                gameId: string;
+                panelId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The revision the panel was read at (panels_get). A panel changed since then is a conflict, not overwritten. */
+                    revision: number;
+                    /** @description The panel definition (schemaVersion, name, size, background, theme, layout, controls). The game id comes from the path. */
+                    panel: {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description A panel definition: size, theme, layout boxes on the 12-column grid, and controls. */
+                        panel: {
+                            schemaVersion: number;
+                            id: string;
+                            gameId: string;
+                            name: string;
+                            size: {
+                                /** @enum {string} */
+                                preset: "phone-portrait" | "tablet-landscape" | "tv-16x9" | "custom";
+                                width: number;
+                                height: number;
+                            };
+                            background: {
+                                [key: string]: unknown;
+                            };
+                            theme: string;
+                            layout: {
+                                [key: string]: unknown;
+                            }[];
+                            controls: {
+                                [key: string]: unknown;
+                            }[];
+                        } & {
+                            [key: string]: unknown;
+                        };
+                        /** @description The panel revision. Each save moves it on by one; panels.update must name the revision it was made from. */
+                        revision: number;
+                        /** @description Bindings or inputs naming variables or puzzles the game doesn't have. The save still happens. */
+                        warnings: {
+                            path: string;
+                            message: string;
+                        }[];
+                        dryRun: boolean;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "panels.draft": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description What to make, or what to change. */
+                    description: string;
+                    /**
+                     * @description create (default): a new panel of `size`; edit: change `panel`; explain: answer a question about `panel` in words.
+                     * @enum {string}
+                     */
+                    mode?: "create" | "edit" | "explain";
+                    /** @description create: the target screen. */
+                    size?: {
+                        /** @enum {string} */
+                        preset: "phone-portrait" | "tablet-landscape" | "tv-16x9" | "custom";
+                        width: number;
+                        height: number;
+                    };
+                    /** @description edit and explain: the panel as it is (as panels_get gives it). */
+                    panel?: {
+                        [key: string]: unknown;
+                    };
+                    /** @description edit: the control ids to change. */
+                    selection?: string[];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        kind: "draft" | "question" | "answer" | "unreadable";
+                        /** @description explain: the answer, in words. */
+                        answer?: string;
+                        /** @description A panel definition: size, theme, layout boxes on the 12-column grid, and controls. */
+                        panel?: {
+                            schemaVersion: number;
+                            id: string;
+                            gameId: string;
+                            name: string;
+                            size: {
+                                /** @enum {string} */
+                                preset: "phone-portrait" | "tablet-landscape" | "tv-16x9" | "custom";
+                                width: number;
+                                height: number;
+                            };
+                            background: {
+                                [key: string]: unknown;
+                            };
+                            theme: string;
+                            layout: {
+                                [key: string]: unknown;
+                            }[];
+                            controls: {
+                                [key: string]: unknown;
+                            }[];
+                        } & {
+                            [key: string]: unknown;
+                        };
+                        errors?: {
+                            path: string;
+                            message: string;
+                        }[];
+                        warnings?: {
+                            path: string;
+                            message: string;
+                        }[];
+                        summary?: string;
+                        changes?: string;
+                        repairRounds?: number;
+                        question?: string;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "panels.validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The panel definition (schemaVersion, name, size, background, theme, layout, controls). The game id comes from the path. */
+                    panel: {
+                        [key: string]: unknown;
+                    };
+                    /** @description The HTML of the panel's Custom HTML controls, by media id, so it can be checked. */
+                    customHtml?: {
+                        [key: string]: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description True when there are no errors. Warnings never make a panel invalid. */
+                        valid: boolean;
+                        errors: {
+                            path: string;
+                            message: string;
+                        }[];
+                        warnings: {
+                            path: string;
+                            message: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "puzzles.list": {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: number;
+                sceneId?: string;
+            };
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            id: string;
+                            name: string;
+                            description: string;
+                            sceneId: string;
+                            order: number;
+                            /** @description Puzzle ids that must be solved first. */
+                            prerequisites: string[];
+                            expectedSolveMinutes: number | null;
+                            allowEarlySolve: boolean;
+                        }[];
+                        nextCursor: string | null;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "runs.start": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": {
+                    expect?: {
+                        event: string;
+                        within_ms: number;
+                        where?: {
+                            [key: string]: string | number | boolean | null;
+                        };
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        runId: string;
+                        /** @enum {string} */
+                        status: "starting" | "running" | "ended" | "failed" | "stopped";
+                        elapsedMs: number;
+                        events: number;
+                        outputs: number;
+                        error: string | null;
+                        expectations: {
+                            pass: boolean;
+                            pending: boolean;
+                            matched: number[];
+                            firstDivergence: {
+                                index: number;
+                                expected: {
+                                    event: string;
+                                    within_ms: number;
+                                    where?: {
+                                        [key: string]: string | number | boolean | null;
+                                    };
+                                };
+                                /** @enum {string} */
+                                reason: "not_seen" | "too_late";
+                                seenAtMs: number | null;
+                                deadlineMs: number;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "scenes.list": {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            id: string;
+                            name: string;
+                            description: string;
+                            order: number;
+                            status: string | null;
+                            puzzleCount: number;
+                            hintCount: number;
+                        }[];
+                        nextCursor: string | null;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "snapshots.list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            id: string;
+                            name: string;
+                            description: string;
+                            /**
+                             * @description manual: saved by a person; restore-backup: saved before a Studio restore; agent-backup: saved before an API or MCP change or restore.
+                             * @enum {string}
+                             */
+                            kind: "manual" | "restore-backup" | "agent-backup";
+                            created: string;
+                            stats: {
+                                scenes: number;
+                                components: number;
+                                variables: number;
+                                nodes: number;
+                                edges: number;
+                                puzzles: number;
+                                hints: number;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "snapshots.restore": {
+        parameters: {
+            query?: {
+                /** @description true: check everything and report what would happen, without changing anything. */
+                dryRun?: boolean;
+            };
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                gameId: string;
+                snapshotId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @description The snapshot's name, typed out as the person agreed it. Anything else refuses, and nothing is restored. */
+                    confirm: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        gameId: string;
+                        snapshot: {
+                            id: string;
+                            name: string;
+                        };
+                        /** @description The agent-backup of the game as it was, saved first: restore it to undo this restore. Null on a dry run. */
+                        backupSnapshotId: string | null;
+                        /** @description The game's counts before the restore. */
+                        before: {
+                            scenes: number;
+                            components: number;
+                            variables: number;
+                            nodes: number;
+                            edges: number;
+                            puzzles: number;
+                            hints: number;
+                        };
+                        /** @description The counts the snapshot holds: the game's after the restore. */
+                        after: {
+                            scenes: number;
+                            components: number;
+                            variables: number;
+                            nodes: number;
+                            edges: number;
+                            puzzles: number;
+                            hints: number;
+                        };
+                        warnings: string[];
+                        dryRun: boolean;
+                        /** @description On a dry run with the egos:code scope, where the organization allows code changes through the API: the Script, API Request, Webhook and End Game blocks the snapshot would add or change, and the Output Event blocks that play an address outside EGOS or one worked out while the game runs. With any, an agent can't restore it: a person restores it from the Studio's Snapshots. */
+                        reviewItems?: {
+                            reviewId: string;
+                            step: number;
+                            op: string;
+                            panelId: string;
+                            panelName: string;
+                            nodeId: string;
+                            type: string;
+                            /** @enum {string} */
+                            action: "add" | "change";
+                            summary: {
+                                [key: string]: unknown;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "tests.list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        tests: {
+                            id: string;
+                            name: string;
+                            steps: ({
+                                /** @constant */
+                                kind: "device";
+                                componentId: string;
+                                event: string;
+                                parameters?: {
+                                    [key: string]: unknown;
+                                };
+                                state?: {
+                                    [key: string]: unknown;
+                                } | null;
+                            } | {
+                                /** @constant */
+                                kind: "startScene";
+                                sceneId: string;
+                            } | {
+                                /** @constant */
+                                kind: "endScene";
+                                sceneId: string;
+                            } | {
+                                /** @constant */
+                                kind: "setVariable";
+                                name: string;
+                                value: unknown;
+                            } | {
+                                /** @constant */
+                                kind: "endGame";
+                                /** @enum {string} */
+                                outcome?: "COMPLETED" | "FAILED" | "ABORTED";
+                            } | {
+                                /** @constant */
+                                kind: "advance";
+                                ms: number;
+                            })[];
+                            expect: {
+                                event: string;
+                                within_ms: number;
+                                where?: {
+                                    [key: string]: string | number | boolean | null;
+                                };
+                            }[];
+                            updatedAt: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "tests.save": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                    steps: ({
+                        /** @constant */
+                        kind: "device";
+                        componentId: string;
+                        event: string;
+                        parameters?: {
+                            [key: string]: unknown;
+                        };
+                        state?: {
+                            [key: string]: unknown;
+                        } | null;
+                    } | {
+                        /** @constant */
+                        kind: "startScene";
+                        sceneId: string;
+                    } | {
+                        /** @constant */
+                        kind: "endScene";
+                        sceneId: string;
+                    } | {
+                        /** @constant */
+                        kind: "setVariable";
+                        name: string;
+                        value: unknown;
+                    } | {
+                        /** @constant */
+                        kind: "endGame";
+                        /** @enum {string} */
+                        outcome?: "COMPLETED" | "FAILED" | "ABORTED";
+                    } | {
+                        /** @constant */
+                        kind: "advance";
+                        ms: number;
+                    })[];
+                    /** @default [] */
+                    expect?: {
+                        event: string;
+                        within_ms: number;
+                        where?: {
+                            [key: string]: string | number | boolean | null;
+                        };
+                    }[];
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        name: string;
+                        steps: ({
+                            /** @constant */
+                            kind: "device";
+                            componentId: string;
+                            event: string;
+                            parameters?: {
+                                [key: string]: unknown;
+                            };
+                            state?: {
+                                [key: string]: unknown;
+                            } | null;
+                        } | {
+                            /** @constant */
+                            kind: "startScene";
+                            sceneId: string;
+                        } | {
+                            /** @constant */
+                            kind: "endScene";
+                            sceneId: string;
+                        } | {
+                            /** @constant */
+                            kind: "setVariable";
+                            name: string;
+                            value: unknown;
+                        } | {
+                            /** @constant */
+                            kind: "endGame";
+                            /** @enum {string} */
+                            outcome?: "COMPLETED" | "FAILED" | "ABORTED";
+                        } | {
+                            /** @constant */
+                            kind: "advance";
+                            ms: number;
+                        })[];
+                        expect: {
+                            event: string;
+                            within_ms: number;
+                            where?: {
+                                [key: string]: string | number | boolean | null;
+                            };
+                        }[];
+                        updatedAt: string;
+                        created: boolean;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "tests.runAll": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        gameId: string;
+                        passed: number;
+                        failed: number;
+                        notRun: number;
+                        allPassed: boolean;
+                        results: {
+                            testId: string;
+                            name: string;
+                            /** @enum {string} */
+                            outcome: "pass" | "fail" | "not_run";
+                            pass: boolean;
+                            firstDivergence: unknown | null;
+                            elapsedMs: number | null;
+                            reason: string | null;
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1077,7 +5455,7 @@ export interface operations {
                         /** @description Up to 25 places. */
                         usages: {
                             /** @enum {string} */
-                            where: "flow" | "scene" | "puzzle" | "hint";
+                            where: "flow" | "scene" | "puzzle" | "hint" | "panel" | "cover";
                             name: string;
                             node?: string;
                         }[];
@@ -1129,7 +5507,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -1138,8 +5516,97 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
+        };
+    };
+    "variables.list": {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                gameId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            id: string;
+                            name: string;
+                            type: string;
+                            scope: string;
+                            sceneId: string | null;
+                            description: string;
+                            /** @description The starting value; «withheld» when the name or value looks like a secret. */
+                            initial: unknown;
+                            enumOptions: string[];
+                        }[];
+                        nextCursor: string | null;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1233,7 +5700,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -1242,8 +5709,193 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
+        };
+    };
+    "reference.blocks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** @description The node type in flow data. */
+                            type: string;
+                            block: string;
+                            description: string;
+                            /** @description A puzzle block (the puzzles feature). */
+                            puzzle: boolean;
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "reference.componentTypes": {
+        parameters: {
+            query?: {
+                name?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            /** @description The type id used in flows and components. */
+                            name: string;
+                            displayName: string;
+                            direction: string;
+                            /** @description False for the organization's own custom types. */
+                            builtIn: boolean;
+                            homeAssistant: boolean;
+                            events: {
+                                [key: string]: unknown;
+                            };
+                            commands: {
+                                [key: string]: unknown;
+                            };
+                            states: {
+                                [key: string]: unknown;
+                            };
+                            /** @description The configuration fields a component of this type takes (their schema, not values). */
+                            configuration: {
+                                [key: string]: unknown;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1352,7 +6004,7 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
                 headers: {
                     [name: string]: unknown;
@@ -1361,8 +6013,759 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
+        };
+    };
+    "runs.list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        runs: {
+                            runId: string;
+                            gameId: string;
+                            startedAt: string;
+                            lastActivityAt: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "runs.get": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                runId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        runId: string;
+                        /** @enum {string} */
+                        status: "starting" | "running" | "ended" | "failed" | "stopped";
+                        elapsedMs: number;
+                        events: number;
+                        outputs: number;
+                        error: string | null;
+                        expectations: {
+                            pass: boolean;
+                            pending: boolean;
+                            matched: number[];
+                            firstDivergence: {
+                                index: number;
+                                expected: {
+                                    event: string;
+                                    within_ms: number;
+                                    where?: {
+                                        [key: string]: string | number | boolean | null;
+                                    };
+                                };
+                                /** @enum {string} */
+                                reason: "not_seen" | "too_late";
+                                seenAtMs: number | null;
+                                deadlineMs: number;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "runs.advance": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                runId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    ms: number;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        runId: string;
+                        /** @enum {string} */
+                        status: "starting" | "running" | "ended" | "failed" | "stopped";
+                        elapsedMs: number;
+                        events: number;
+                        outputs: number;
+                        error: string | null;
+                        expectations: {
+                            pass: boolean;
+                            pending: boolean;
+                            matched: number[];
+                            firstDivergence: {
+                                index: number;
+                                expected: {
+                                    event: string;
+                                    within_ms: number;
+                                    where?: {
+                                        [key: string]: string | number | boolean | null;
+                                    };
+                                };
+                                /** @enum {string} */
+                                reason: "not_seen" | "too_late";
+                                seenAtMs: number | null;
+                                deadlineMs: number;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "runs.input": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                runId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    action: {
+                        /** @constant */
+                        kind: "device";
+                        componentId: string;
+                        event: string;
+                        parameters?: {
+                            [key: string]: unknown;
+                        };
+                        state?: {
+                            [key: string]: unknown;
+                        } | null;
+                    } | {
+                        /** @constant */
+                        kind: "startScene";
+                        sceneId: string;
+                    } | {
+                        /** @constant */
+                        kind: "endScene";
+                        sceneId: string;
+                    } | {
+                        /** @constant */
+                        kind: "setVariable";
+                        name: string;
+                        value: unknown;
+                    } | {
+                        /** @constant */
+                        kind: "endGame";
+                        /** @enum {string} */
+                        outcome?: "COMPLETED" | "FAILED" | "ABORTED";
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        runId: string;
+                        /** @enum {string} */
+                        status: "starting" | "running" | "ended" | "failed" | "stopped";
+                        elapsedMs: number;
+                        events: number;
+                        outputs: number;
+                        error: string | null;
+                        expectations: {
+                            pass: boolean;
+                            pending: boolean;
+                            matched: number[];
+                            firstDivergence: {
+                                index: number;
+                                expected: {
+                                    event: string;
+                                    within_ms: number;
+                                    where?: {
+                                        [key: string]: string | number | boolean | null;
+                                    };
+                                };
+                                /** @enum {string} */
+                                reason: "not_seen" | "too_late";
+                                seenAtMs: number | null;
+                                deadlineMs: number;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "runs.stop": {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description Send the same key to retry safely; a used key is refused with idempotency_key_reused. */
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                runId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": Record<string, never>;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        runId: string;
+                        /** @enum {string} */
+                        status: "starting" | "running" | "ended" | "failed" | "stopped";
+                        elapsedMs: number;
+                        events: number;
+                        outputs: number;
+                        error: string | null;
+                        expectations: {
+                            pass: boolean;
+                            pending: boolean;
+                            matched: number[];
+                            firstDivergence: {
+                                index: number;
+                                expected: {
+                                    event: string;
+                                    within_ms: number;
+                                    where?: {
+                                        [key: string]: string | number | boolean | null;
+                                    };
+                                };
+                                /** @enum {string} */
+                                reason: "not_seen" | "too_late";
+                                seenAtMs: number | null;
+                                deadlineMs: number;
+                            } | null;
+                        };
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "runs.trace": {
+        parameters: {
+            query?: {
+                kind?: "events" | "outputs";
+                after?: number;
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                runId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        runId: string;
+                        /** @enum {string} */
+                        kind: "events" | "outputs";
+                        items: {
+                            [key: string]: unknown;
+                        }[];
+                        nextAfter: number | null;
+                        dropped: number;
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    "connector.search": {
+        parameters: {
+            query: {
+                query: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    /** @description Calls allowed in the current window. */
+                    "RateLimit-Limit"?: number;
+                    /** @description Calls left in the current window. */
+                    "RateLimit-Remaining"?: number;
+                    /** @description Seconds until the window resets. */
+                    "RateLimit-Reset"?: number;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        results: {
+                            id: string;
+                            title: string;
+                            url: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description The request is not valid (invalid_input). */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description No valid bearer token (unauthenticated). */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description The token lacks the scope (insufficient_scope), the role does not allow it (forbidden), or the plan does not include it (not_in_plan). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Not found. A resource in another organization is also not_found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Too many requests (rate_limited). See Retry-After. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
+            500: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1466,17 +6869,8 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -1574,17 +6968,8 @@ export interface operations {
                     "application/problem+json": components["schemas"]["Problem"];
                 };
             };
-            /** @description Something went wrong on our side (internal_error). */
+            /** @description Something went wrong on our side (internal_error), or try again shortly (unavailable, with Retry-After). Tell them apart by code. */
             500: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/problem+json": components["schemas"]["Problem"];
-                };
-            };
-            /** @description Try again shortly (unavailable). See Retry-After. */
-            503: {
                 headers: {
                     [name: string]: unknown;
                 };

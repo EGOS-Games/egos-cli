@@ -29,6 +29,47 @@ export interface OperationCommand {
 
 export const OPERATION_COMMANDS: OperationCommand[] = [
     {
+        "operationId": "analytics.game",
+        "command": [
+            "analytics",
+            "game"
+        ],
+        "columns": [
+            "totals.runs",
+            "totals.completionRate",
+            "totals.medianDurationMs"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/analytics",
+        "summary": "Room analytics: completion, times, hints, where players get stuck",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "from",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "Start, ISO 8601. Default: 90 days before `to`."
+            },
+            {
+                "name": "to",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "End, ISO 8601. Default: now."
+            }
+        ]
+    },
+    {
         "operationId": "bookings.list",
         "command": [
             "bookings",
@@ -110,6 +151,151 @@ export const OPERATION_COMMANDS: OperationCommand[] = [
         ]
     },
     {
+        "operationId": "changes.apply",
+        "command": [
+            "changes",
+            "apply"
+        ],
+        "columns": [
+            "changeId",
+            "snapshotId"
+        ],
+        "method": "POST",
+        "path": "/changes/{changeId}/apply",
+        "summary": "Apply a proposed change",
+        "scope": "egos:write",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "changeId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The change id changes_propose answered."
+            },
+            {
+                "name": "dryRun",
+                "in": "query",
+                "required": false,
+                "type": "boolean",
+                "description": "true: check everything and report what would happen, without changing anything."
+            }
+        ]
+    },
+    {
+        "operationId": "changes.approve",
+        "command": [
+            "changes",
+            "approve"
+        ],
+        "columns": [
+            "changeId",
+            "approvedUntil"
+        ],
+        "method": "POST",
+        "path": "/changes/{changeId}/approve",
+        "summary": "Approve a code change you proposed (interactive sign-in only)",
+        "scope": "egos:code",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "changeId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The change id changes_propose answered."
+            }
+        ]
+    },
+    {
+        "operationId": "changes.get",
+        "command": [
+            "changes",
+            "get"
+        ],
+        "columns": [
+            "changeId",
+            "status",
+            "snapshotId"
+        ],
+        "method": "GET",
+        "path": "/changes/{changeId}",
+        "summary": "Where a change you proposed stands",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "changeId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The change id changes_propose answered."
+            }
+        ]
+    },
+    {
+        "operationId": "changes.propose",
+        "command": [
+            "changes",
+            "propose"
+        ],
+        "columns": [
+            "changeId",
+            "expiresAt"
+        ],
+        "method": "POST",
+        "path": "/games/{gameId}/changes",
+        "summary": "Propose a change to a game",
+        "scope": "egos:write",
+        "kind": "propose",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            }
+        ]
+    },
+    {
+        "operationId": "changes.undo",
+        "command": [
+            "changes",
+            "undo"
+        ],
+        "columns": [
+            "changeId",
+            "snapshotId"
+        ],
+        "method": "POST",
+        "path": "/changes/{changeId}/undo",
+        "summary": "Undo an applied change",
+        "scope": "egos:write",
+        "kind": "destructive",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "changeId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The change id changes_propose answered."
+            },
+            {
+                "name": "dryRun",
+                "in": "query",
+                "required": false,
+                "type": "boolean",
+                "description": "true: check everything and report what would happen, without changing anything."
+            }
+        ]
+    },
+    {
         "operationId": "devices.list",
         "command": [
             "devices",
@@ -155,6 +341,81 @@ export const OPERATION_COMMANDS: OperationCommand[] = [
         ]
     },
     {
+        "operationId": "devices.map",
+        "command": [
+            "devices",
+            "map"
+        ],
+        "columns": [
+            "componentName",
+            "deviceName",
+            "dryRun"
+        ],
+        "method": "PUT",
+        "path": "/games/{gameId}/components/{componentId}/device",
+        "summary": "Map a game component to a device",
+        "scope": "egos:devices",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game whose component to map."
+            },
+            {
+                "name": "componentId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The component (games_get and flows_get name them)."
+            },
+            {
+                "name": "dryRun",
+                "in": "query",
+                "required": false,
+                "type": "boolean",
+                "description": "true: check everything and report what would happen, without changing anything."
+            }
+        ]
+    },
+    {
+        "operationId": "devices.rename",
+        "command": [
+            "devices",
+            "rename"
+        ],
+        "columns": [
+            "id",
+            "name",
+            "dryRun"
+        ],
+        "method": "PUT",
+        "path": "/devices/{id}/name",
+        "summary": "Rename a device",
+        "scope": "egos:devices",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "id",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The device record id from devices.list."
+            },
+            {
+                "name": "dryRun",
+                "in": "query",
+                "required": false,
+                "type": "boolean",
+                "description": "true: check everything and report what would happen, without changing anything."
+            }
+        ]
+    },
+    {
         "operationId": "devices.status",
         "command": [
             "devices",
@@ -178,6 +439,102 @@ export const OPERATION_COMMANDS: OperationCommand[] = [
                 "required": true,
                 "type": "string",
                 "description": "The device record id from devices.list."
+            }
+        ]
+    },
+    {
+        "operationId": "docs.search",
+        "command": [
+            "docs",
+            "search"
+        ],
+        "columns": [
+            "title",
+            "url"
+        ],
+        "method": "GET",
+        "path": "/docs/search",
+        "summary": "Search the EGOS docs",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "query",
+                "in": "query",
+                "required": true,
+                "type": "string",
+                "description": "What to look for."
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "type": "integer",
+                "description": "At most this many results (default 10).",
+                "minimum": 1,
+                "maximum": 25
+            }
+        ]
+    },
+    {
+        "operationId": "connector.fetch",
+        "command": [
+            "fetch"
+        ],
+        "columns": [
+            "id",
+            "title",
+            "url"
+        ],
+        "method": "GET",
+        "path": "/fetch",
+        "summary": "The full text of a search result",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "id",
+                "in": "query",
+                "required": true,
+                "type": "string",
+                "description": "An id from search: game:…, flow:…, scene:…, puzzle:… or doc:…."
+            }
+        ]
+    },
+    {
+        "operationId": "flows.check",
+        "command": [
+            "flows",
+            "check"
+        ],
+        "columns": [
+            "node",
+            "severity",
+            "code",
+            "title"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/flow/check",
+        "summary": "Check a game's saved flow, as the Studio's Check tab does",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "panelId",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "Only this panel."
             }
         ]
     },
@@ -222,6 +579,104 @@ export const OPERATION_COMMANDS: OperationCommand[] = [
                 "required": false,
                 "type": "string",
                 "description": "Only this panel."
+            }
+        ]
+    },
+    {
+        "operationId": "flows.trace",
+        "command": [
+            "flows",
+            "trace"
+        ],
+        "columns": [
+            "why"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/flow/trace",
+        "summary": "Every path from a trigger to a block",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "node",
+                "in": "query",
+                "required": true,
+                "type": "string",
+                "description": "The block: its handle from flows.get (n7) or its node id."
+            },
+            {
+                "name": "panelId",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "The block's panel, when a node id is in more than one."
+            }
+        ]
+    },
+    {
+        "operationId": "game.diagnose",
+        "command": [
+            "game",
+            "diagnose"
+        ],
+        "columns": [
+            "summary"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/diagnose",
+        "summary": "Why a block or a game's flow doesn't work",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "node",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "The block: its handle from flows.get (n7) or its node id. Leave it out to diagnose the whole flow."
+            }
+        ]
+    },
+    {
+        "operationId": "games.create",
+        "command": [
+            "games",
+            "create"
+        ],
+        "columns": [
+            "gameId",
+            "name",
+            "dryRun"
+        ],
+        "method": "POST",
+        "path": "/games",
+        "summary": "Create a game",
+        "scope": "egos:write",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "dryRun",
+                "in": "query",
+                "required": false,
+                "type": "boolean",
+                "description": "true: check everything and report what would happen, without changing anything."
             }
         ]
     },
@@ -297,6 +752,64 @@ export const OPERATION_COMMANDS: OperationCommand[] = [
         ]
     },
     {
+        "operationId": "hints.list",
+        "command": [
+            "hints",
+            "list"
+        ],
+        "columns": [
+            "title",
+            "type",
+            "puzzleId",
+            "priority"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/hints",
+        "summary": "A game's hints with their text",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": true,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "cursor",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "The nextCursor from the previous page."
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "type": "integer",
+                "description": "Items per page, 1 to 100 (default 50).",
+                "minimum": 1,
+                "maximum": 100
+            },
+            {
+                "name": "puzzleId",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "Only this puzzle's hints."
+            },
+            {
+                "name": "sceneId",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "Only this scene's hints."
+            }
+        ]
+    },
+    {
         "operationId": "media.list",
         "command": [
             "media",
@@ -360,6 +873,285 @@ export const OPERATION_COMMANDS: OperationCommand[] = [
         ]
     },
     {
+        "operationId": "panels.create",
+        "command": [
+            "panels",
+            "create"
+        ],
+        "columns": [
+            "dryRun"
+        ],
+        "method": "POST",
+        "path": "/games/{gameId}/panels",
+        "summary": "Create a panel screen",
+        "scope": "egos:write",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "dryRun",
+                "in": "query",
+                "required": false,
+                "type": "boolean",
+                "description": "true: check everything and report what would happen, without changing anything."
+            }
+        ]
+    },
+    {
+        "operationId": "panels.draft",
+        "command": [
+            "panels",
+            "draft"
+        ],
+        "columns": [
+            "kind"
+        ],
+        "method": "POST",
+        "path": "/games/{gameId}/panels/draft",
+        "summary": "Draft a panel screen with the panel Copilot",
+        "scope": "egos:write",
+        "kind": "propose",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            }
+        ]
+    },
+    {
+        "operationId": "panels.get",
+        "command": [
+            "panels",
+            "get"
+        ],
+        "columns": [
+            "id",
+            "name"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/panels/{panelId}",
+        "summary": "One panel screen",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "panelId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The panel id (its definition id)."
+            }
+        ]
+    },
+    {
+        "operationId": "panels.list",
+        "command": [
+            "panels",
+            "list"
+        ],
+        "columns": [
+            "id",
+            "name",
+            "theme",
+            "controlCount"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/panels",
+        "summary": "A game's panel screens",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            }
+        ]
+    },
+    {
+        "operationId": "panels.update",
+        "command": [
+            "panels",
+            "update"
+        ],
+        "columns": [
+            "dryRun"
+        ],
+        "method": "PUT",
+        "path": "/games/{gameId}/panels/{panelId}",
+        "summary": "Replace a panel screen",
+        "scope": "egos:write",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "panelId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The panel id (its definition id)."
+            },
+            {
+                "name": "dryRun",
+                "in": "query",
+                "required": false,
+                "type": "boolean",
+                "description": "true: check everything and report what would happen, without changing anything."
+            }
+        ]
+    },
+    {
+        "operationId": "panels.validate",
+        "command": [
+            "panels",
+            "validate"
+        ],
+        "columns": [
+            "valid"
+        ],
+        "method": "POST",
+        "path": "/games/{gameId}/panels/validate",
+        "summary": "Check a panel screen without saving it",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            }
+        ]
+    },
+    {
+        "operationId": "puzzles.list",
+        "command": [
+            "puzzles",
+            "list"
+        ],
+        "columns": [
+            "name",
+            "sceneId",
+            "order",
+            "expectedSolveMinutes"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/puzzles",
+        "summary": "A game's puzzles",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": true,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "cursor",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "The nextCursor from the previous page."
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "type": "integer",
+                "description": "Items per page, 1 to 100 (default 50).",
+                "minimum": 1,
+                "maximum": 100
+            },
+            {
+                "name": "sceneId",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "Only this scene's puzzles."
+            }
+        ]
+    },
+    {
+        "operationId": "reference.blocks",
+        "command": [
+            "reference",
+            "blocks"
+        ],
+        "columns": [
+            "type",
+            "description"
+        ],
+        "method": "GET",
+        "path": "/reference/blocks",
+        "summary": "The logic blocks and what each does",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": []
+    },
+    {
+        "operationId": "reference.componentTypes",
+        "command": [
+            "reference",
+            "component-types"
+        ],
+        "columns": [
+            "name",
+            "displayName",
+            "direction",
+            "builtIn"
+        ],
+        "method": "GET",
+        "path": "/reference/component-types",
+        "summary": "Component types: events, commands, states, configuration",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "name",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "Only this type."
+            }
+        ]
+    },
+    {
         "operationId": "revenue.summary",
         "command": [
             "revenue",
@@ -398,6 +1190,284 @@ export const OPERATION_COMMANDS: OperationCommand[] = [
                 "required": false,
                 "type": "string",
                 "description": ""
+            }
+        ]
+    },
+    {
+        "operationId": "runs.advance",
+        "command": [
+            "runs",
+            "advance"
+        ],
+        "columns": [
+            "runId",
+            "status",
+            "elapsedMs"
+        ],
+        "method": "POST",
+        "path": "/runs/{runId}/advance",
+        "summary": "Let time pass in a test run",
+        "scope": "egos:run",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "runId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": ""
+            }
+        ]
+    },
+    {
+        "operationId": "runs.get",
+        "command": [
+            "runs",
+            "get"
+        ],
+        "columns": [
+            "runId",
+            "status",
+            "elapsedMs",
+            "expectations.pass"
+        ],
+        "method": "GET",
+        "path": "/runs/{runId}",
+        "summary": "A test run and its expectations",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "runId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": ""
+            }
+        ]
+    },
+    {
+        "operationId": "runs.input",
+        "command": [
+            "runs",
+            "input"
+        ],
+        "columns": [
+            "runId",
+            "status",
+            "elapsedMs"
+        ],
+        "method": "POST",
+        "path": "/runs/{runId}/input",
+        "summary": "Do one thing in a test run",
+        "scope": "egos:run",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "runId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": ""
+            }
+        ]
+    },
+    {
+        "operationId": "runs.list",
+        "command": [
+            "runs",
+            "list"
+        ],
+        "columns": [
+            "runId",
+            "gameId",
+            "startedAt"
+        ],
+        "method": "GET",
+        "path": "/runs",
+        "summary": "The test runs still going",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": []
+    },
+    {
+        "operationId": "runs.start",
+        "command": [
+            "runs",
+            "start"
+        ],
+        "columns": [
+            "runId",
+            "status"
+        ],
+        "method": "POST",
+        "path": "/games/{gameId}/runs",
+        "summary": "Start a sandbox test run of a game",
+        "scope": "egos:run",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": ""
+            }
+        ]
+    },
+    {
+        "operationId": "runs.stop",
+        "command": [
+            "runs",
+            "stop"
+        ],
+        "columns": [
+            "runId",
+            "status"
+        ],
+        "method": "POST",
+        "path": "/runs/{runId}/stop",
+        "summary": "End a test run",
+        "scope": "egos:run",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "runId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": ""
+            }
+        ]
+    },
+    {
+        "operationId": "runs.trace",
+        "command": [
+            "runs",
+            "trace"
+        ],
+        "columns": [
+            "seq",
+            "atMs",
+            "type"
+        ],
+        "method": "GET",
+        "path": "/runs/{runId}/trace",
+        "summary": "A page of a test run's trace or outputs",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "runId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": ""
+            },
+            {
+                "name": "kind",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "",
+                "enum": [
+                    "events",
+                    "outputs"
+                ]
+            },
+            {
+                "name": "after",
+                "in": "query",
+                "required": false,
+                "type": "integer",
+                "description": "",
+                "minimum": -1,
+                "maximum": 9007199254740991
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "type": "integer",
+                "description": "",
+                "minimum": 1,
+                "maximum": 500
+            }
+        ]
+    },
+    {
+        "operationId": "scenes.list",
+        "command": [
+            "scenes",
+            "list"
+        ],
+        "columns": [
+            "order",
+            "name",
+            "puzzleCount",
+            "hintCount"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/scenes",
+        "summary": "A game's scenes in order",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": true,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "cursor",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "The nextCursor from the previous page."
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "type": "integer",
+                "description": "Items per page, 1 to 100 (default 50).",
+                "minimum": 1,
+                "maximum": 100
+            }
+        ]
+    },
+    {
+        "operationId": "connector.search",
+        "command": [
+            "search"
+        ],
+        "columns": [
+            "id",
+            "title"
+        ],
+        "method": "GET",
+        "path": "/search",
+        "summary": "Search games, flows, scenes, puzzles and docs",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "query",
+                "in": "query",
+                "required": true,
+                "type": "string",
+                "description": "What to look for."
             }
         ]
     },
@@ -490,6 +1560,155 @@ export const OPERATION_COMMANDS: OperationCommand[] = [
         ]
     },
     {
+        "operationId": "snapshots.list",
+        "command": [
+            "snapshots",
+            "list"
+        ],
+        "columns": [
+            "id",
+            "name",
+            "kind",
+            "created"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/snapshots",
+        "summary": "A game's snapshots, newest first",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id from games.list."
+            }
+        ]
+    },
+    {
+        "operationId": "snapshots.restore",
+        "command": [
+            "snapshots",
+            "restore"
+        ],
+        "columns": [
+            "snapshot",
+            "backupSnapshotId",
+            "dryRun"
+        ],
+        "method": "POST",
+        "path": "/games/{gameId}/snapshots/{snapshotId}/restore",
+        "summary": "Restore a game to a snapshot",
+        "scope": "egos:write",
+        "kind": "destructive",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id from games.list."
+            },
+            {
+                "name": "snapshotId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The snapshot id from snapshots.list."
+            },
+            {
+                "name": "dryRun",
+                "in": "query",
+                "required": false,
+                "type": "boolean",
+                "description": "true: check everything and report what would happen, without changing anything."
+            }
+        ]
+    },
+    {
+        "operationId": "tests.list",
+        "command": [
+            "test",
+            "list"
+        ],
+        "columns": [
+            "name",
+            "updatedAt"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/tests",
+        "summary": "The saved tests of a game",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": ""
+            }
+        ]
+    },
+    {
+        "operationId": "tests.runAll",
+        "command": [
+            "test",
+            "run",
+            "--all"
+        ],
+        "columns": [
+            "name",
+            "outcome",
+            "reason"
+        ],
+        "method": "POST",
+        "path": "/games/{gameId}/tests/run",
+        "summary": "Run every saved test of a game",
+        "scope": "egos:run",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": ""
+            }
+        ]
+    },
+    {
+        "operationId": "tests.save",
+        "command": [
+            "test",
+            "save"
+        ],
+        "columns": [
+            "name",
+            "created"
+        ],
+        "method": "POST",
+        "path": "/games/{gameId}/tests",
+        "summary": "Save a test of a game",
+        "scope": "egos:write",
+        "kind": "apply",
+        "paginated": false,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": ""
+            }
+        ]
+    },
+    {
         "operationId": "usages.find",
         "command": [
             "usages",
@@ -533,6 +1752,50 @@ export const OPERATION_COMMANDS: OperationCommand[] = [
                 "required": true,
                 "type": "string",
                 "description": "The component, variable, media file or puzzle id."
+            }
+        ]
+    },
+    {
+        "operationId": "variables.list",
+        "command": [
+            "variables",
+            "list"
+        ],
+        "columns": [
+            "name",
+            "type",
+            "scope",
+            "initial"
+        ],
+        "method": "GET",
+        "path": "/games/{gameId}/variables",
+        "summary": "A game's variables",
+        "scope": "egos:read",
+        "kind": "read",
+        "paginated": true,
+        "parameters": [
+            {
+                "name": "gameId",
+                "in": "path",
+                "required": true,
+                "type": "string",
+                "description": "The game id."
+            },
+            {
+                "name": "cursor",
+                "in": "query",
+                "required": false,
+                "type": "string",
+                "description": "The nextCursor from the previous page."
+            },
+            {
+                "name": "limit",
+                "in": "query",
+                "required": false,
+                "type": "integer",
+                "description": "Items per page, 1 to 100 (default 50).",
+                "minimum": 1,
+                "maximum": 100
             }
         ]
     },

@@ -1,6 +1,6 @@
 {
     "name": "@egos/cli",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "The EGOS command line: egos games list, egos whoami and more, from the EGOS public API.",
     "license": "MIT",
     "type": "module",

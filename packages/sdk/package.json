@@ -1,6 +1,6 @@
 {
     "name": "@egos/sdk",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "description": "Typed client for the EGOS public API: generated types, retries on 429, pagination and Idempotency-Key.",
     "license": "MIT",
     "type": "module",

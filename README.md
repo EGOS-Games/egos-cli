@@ -21,7 +21,7 @@ pnpm build
 
 `spec/openapi.json` is a snapshot of the API's spec; see [spec/README.md](spec/README.md) to update it. CI checks that the generated files match it.
 
-`spec:fetch` needs a token while the API is in limited access: `EGOS_TOKEN=egos_pat_… pnpm spec:fetch` (an unauthenticated fetch gets a 404).
+`pnpm spec:fetch` downloads the spec (it sends `EGOS_TOKEN=egos_pat_…` when set).
 
 Publishing to npm is wired in `.github/workflows/release.yml` but switched off. [RELEASING.md](RELEASING.md) lists what must be in place before it's turned on: the `npm` environment with required reviewers, and a granular npm token limited to the `@egos` packages.
 
